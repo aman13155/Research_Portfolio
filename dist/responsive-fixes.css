@@ -1,0 +1,115 @@
+/* Responsive sizing shared by Studio Lilac and Iron Man. Keep text in flow. */
+:where(.content,.foot,.impact,.hcopy,.expertise-grid) :where(h1,h2,h3,h4,h5,p,li,a,span,label,summary){overflow-wrap:anywhere}
+:where(.foot,.about-layout,.project-gallery,.pubs,.tl,.skills,.cert-grid,.journey-step,.stats,.repo-overview,.csm)>*{min-width:0}
+:where(.foot-intro,.cf,.project-card-body,.cert-body,.journey-card,.about-copy,.repo-overview-actions){min-width:0;max-width:100%}
+.cf label,.cf input,.cf textarea{min-width:0;width:100%;max-width:100%}
+.cf textarea{resize:vertical}
+.project-meta,.project-tech-logos,.project-actions,.project-extras,.repo-overview-actions,.socials,.foot .links{min-width:0;flex-wrap:wrap}
+.project-meta .project-platform,.project-tech-item{max-width:100%;min-width:0;white-space:normal}
+.project-meta .project-platform>span:last-child,.project-tech-item>span:last-child{min-width:0;overflow-wrap:anywhere}
+:where(.primary,.secondary,.project-btn,.cert-link,.project-extra-link){max-width:100%;white-space:normal;text-align:center}
+:where(.primary,.secondary,.project-btn,.cert-link,.project-extra-link)>span:last-child{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1100px){
+  /* Avoid 100vw including the browser's scrollbar gutter. */
+  :root[data-theme="dark"] #intro.hero-noir.hero::before,
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir.hero::before{inset-inline:-28px!important}
+  :root #intro.hero-noir .portrait-area.command-chamber{min-width:0;overflow:clip}
+  :root[data-theme="dark"] #intro.hero-noir .portrait-black .photo,
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir .portrait-black .photo{inset-inline:0}
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir .studio-orbit-line{width:83%}
+  /* The timeline remains connected by its central rail; short decorative lines are unnecessary on narrow screens. */
+  #journey .journey-step:nth-child(n) .journey-card::before{display:none}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  :root[data-theme="dark"] #intro.hero-noir.hero::before,
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir.hero::before{inset-inline:-16px!important}
+  :root #intro.hero-noir.hero,:root[data-spectrum="studio-lilac-light"] #intro.hero-noir.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:24px 28px}
+  :root #intro.hero-noir .hcopy{min-width:0;max-width:100%}
+  :root #intro.hero-noir h1,:root[data-spectrum="studio-lilac-light"] #intro.hero-noir h1{font-size:clamp(2.55rem,10.8vw,3.7rem);overflow-wrap:anywhere}
+  :root #intro.hero-noir .hero-statement,:root[data-spectrum="studio-lilac-light"] #intro.hero-noir .hero-statement{font-size:clamp(1.55rem,6.3vw,2rem);line-height:1.15;margin-bottom:14px}
+  :root #intro.hero-noir .intro-name{line-height:1.5;letter-spacing:.11em}
+  :root #intro.hero-noir .availability{max-width:100%;white-space:normal;line-height:1.4}
+  :root #intro.hero-noir .availability i{flex:none}
+  :root #intro.hero-noir .hero-actions,:root[data-spectrum="studio-lilac-light"] #intro.hero-noir .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}
+  :root #intro.hero-noir .hero-actions a{width:100%;white-space:normal;min-height:46px}
+  :root #intro.hero-noir .socials,:root[data-spectrum="studio-lilac-light"] #intro.hero-noir .socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}
+  :root #intro.hero-noir .socials a{min-width:0;justify-content:center;min-height:44px;padding:6px;white-space:normal}
+  :root[data-theme="dark"] #intro.hero-noir .portrait-area.command-chamber,
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir .portrait-area.command-chamber{height:clamp(275px,88vw,440px);width:100%;max-width:510px;justify-self:center;--chamber-bottom:48px}
+  :root #intro.hero-noir .command-chamber .portrait-console{left:0;right:0;padding:0;justify-content:center}
+  :root #intro.hero-noir .command-chamber .portrait-name{align-items:center;text-align:center;width:100%;max-width:100%;padding:0}
+  :root[data-theme="dark"] #intro.hero-noir .portrait-black .photo{inset:0 0 42px}
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir .portrait-black .photo{inset:0 0 48px}
+  .foot{grid-template-columns:minmax(0,1fr);gap:16px}
+  .foot-intro,.cf{width:100%;padding:clamp(15px,4vw,21px)}
+  .foot-intro h3{font-size:clamp(1.9rem,8.2vw,2.7rem);line-height:1.13;overflow-wrap:anywhere}
+  .foot .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .foot .links a{min-width:0;justify-content:center;min-height:44px;white-space:normal}
+  .cf input,.cf textarea{font-size:16px}
+  .cf .primary{min-height:46px;white-space:normal}
+  .bottom{flex-wrap:wrap;gap:8px;padding-bottom:24px}
+  .bar .in{min-width:0;gap:7px}
+  .bar .menu,.bar .navactions .theme,.bar .nav-resume{min-height:44px}
+  .bar nav.open{top:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:calc(100dvh - 72px);overflow:auto}
+  .bar nav.open a{display:flex;align-items:center;min-height:44px;white-space:normal;padding:7px 10px;border-radius:8px}
+  .project-card-body,.card,.cert-card{max-width:100%}
+  .project-actions .project-btn{min-width:0;min-height:44px}
+  #skills .skills ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr))}
+  #skills .skill-label{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  #certs .cert-link{white-space:normal;text-align:left}
+  .cert-more summary{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .bar .in{gap:5px;width:calc(100% - 20px)}
+  .bar .nav-resume{padding-inline:8px}
+  .bar .menu{padding-inline:8px}
+  .project-meta{align-items:flex-start;gap:7px}
+  .project-card-body{padding:15px}
+  #certs .cert-card{padding:12px;gap:9px}
+  #certs .cert-logo{flex-basis:46px;width:46px;height:46px}
+  #journey .journey-step:nth-child(n) .journey-card{padding:12px}
+}
+
+/* Desktop alignment: exact page-width hero, consistent action baselines and balanced columns. */
+@media(min-width:761px){
+  :root[data-theme="dark"] #intro.hero-noir.hero::before,
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir.hero::before{bottom:0!important}
+  :root #intro.hero-noir .portrait-area.command-chamber{min-width:0;overflow:clip}
+  :root[data-theme="dark"] #intro.hero-noir .portrait-black .photo,
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir .portrait-black .photo{inset-inline:0}
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir .studio-orbit-line{width:83%}
+  :root #intro.hero-noir .hero-actions{align-items:stretch}
+  :root #intro.hero-noir .hero-actions a{min-height:50px}
+  .impact{position:relative;z-index:1}
+  .gallery-heading{align-items:flex-end}
+  .gallery-heading>div{min-width:0;flex:1}
+  .gallery-heading .hint2{max-width:820px}
+  .project-gallery{align-items:stretch}
+  .rc.project-card .project-card-body{height:100%;min-width:0}
+  .project-card .project-extras{margin:0 0 12px;padding:10px 0 0}
+  .project-actions{align-items:stretch;gap:8px;margin-top:auto}
+  .project-actions .project-btn{min-height:46px;min-width:0;flex:1 1 0}
+  .foot{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-intro,.cf{align-self:stretch;min-width:0}
+  .foot-intro{display:flex;flex-direction:column;justify-content:center}
+  .foot .links{margin-top:20px}
+  #journey .journey-card::before{display:none}
+}
+@media(min-width:1101px){
+  :root #intro.hero-noir.hero,:root[data-spectrum="studio-lilac-light"] #intro.hero-noir.hero{
+    width:100%;max-width:none;padding-inline:max(50px,calc((100% - 1360px)/2));
+  }
+  :root[data-theme="dark"] #intro.hero-noir.hero::before,
+  :root[data-spectrum="studio-lilac-light"] #intro.hero-noir.hero::before{inset-inline:0!important}
+  :root #intro.hero-noir::after{right:max(16px,calc((100% - 1360px)/2));}
+}
+@media(min-width:761px) and (max-width:1160px){
+  :root #intro.hero-noir .socials,:root[data-spectrum="studio-lilac-light"] #intro.hero-noir .socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:410px}
+  :root #intro.hero-noir .socials a{justify-content:center;min-width:0;min-height:42px}
+  :root #intro.hero-noir .hero-actions{gap:10px}
+  :root #intro.hero-noir .hero-actions a{flex:1 1 175px;white-space:normal}
+}
+@media(max-width:760px){
+  .project-card .project-extras{margin:0 0 12px;padding-top:10px}
+}

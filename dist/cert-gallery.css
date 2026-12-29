@@ -1,0 +1,41 @@
+/* Credential gallery: shared light / Iron Man theme tokens, no new animation runtime. */
+#certs .cert-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+#certs .cert-heading .sec{margin-bottom:8px}
+#certs .cert-heading p{margin:0}
+#certs .cert-total{font-size:.82rem;font-weight:750;color:var(--accent);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+#certs .cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:0;padding:0;list-style:none;perspective:1000px}
+#certs .cert-card{position:relative;display:flex;gap:16px;align-items:flex-start;min-width:0;min-height:155px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:0 10px 28px rgba(0,0,0,.07)}
+#certs .cert-card::before{content:none!important}
+#certs .cert-logo{position:relative;z-index:1;display:grid;place-items:center;flex:0 0 66px;width:66px;height:66px;background:#fff;border:1px solid rgba(120,135,150,.18);border-radius:15px;padding:5px;box-shadow:0 7px 16px rgba(0,0,0,.15);transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .35s}
+#certs .cert-logo img{width:100%;height:100%;object-fit:contain;border-radius:10px}
+#certs .cert-generic{display:grid;place-items:center;color:#65748a;margin:0}
+#certs .cert-generic svg{width:34px;height:34px}
+#certs .cert-body{flex:1;min-width:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#certs .cert-issuer{font-size:.76rem;font-weight:750;color:var(--accent);line-height:1.4;margin:0}
+#certs .cert-body h3{color:var(--ink);font-size:1.03rem;line-height:1.35;margin:0;overflow-wrap:anywhere}
+#certs .cert-date{font-size:.77rem;line-height:1.4;color:var(--muted);margin:0}
+#certs .cert-link{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:6px;padding:6px 10px;font-size:.79rem;line-height:1.3;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--ink);text-decoration:none}
+#certs .cert-link span{display:inline;color:inherit;margin:0}
+#certs .cert-link:hover,#certs .cert-link:focus-visible{border-color:var(--accent);color:var(--accent)}
+#certs .cert-card:hover .cert-logo{transform:translateY(-3px) rotateY(-10deg) scale(1.06);box-shadow:0 10px 20px rgba(0,0,0,.2)}
+#certs .cert-more{margin:18px 0 0}
+#certs .cert-more summary{display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;color:var(--ink);font-weight:800;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;list-style:none;text-align:center}
+#certs .cert-more summary::-webkit-details-marker{display:none}
+#certs .cert-more summary:hover,#certs .cert-more summary:focus-visible{border-color:var(--accent)}
+#certs .cert-more summary small{display:block;font-weight:500;color:var(--muted);font-size:.74rem;margin-top:2px}
+#certs .cert-more-open,#certs .cert-more[open] .cert-more-closed{display:none}
+#certs .cert-more[open] .cert-more-open{display:block}
+#certs .cert-chevron{font-size:1.6rem;line-height:1;transition:transform .25s;color:var(--accent)}
+#certs .cert-more[open] .cert-chevron{transform:rotate(180deg)}
+#certs .cert-remaining{margin-top:14px}
+#certs .cert-linkedin{display:inline-block;margin-top:16px;font-size:.85rem;color:var(--muted);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){#certs .cert-grid{grid-template-columns:1fr}#certs .cert-card{min-height:130px;padding:15px;gap:12px}#certs .cert-logo{flex-basis:58px;width:58px;height:58px}}
+@media(prefers-reduced-motion:reduce){#certs .cert-logo,#certs .cert-chevron{transition:none}#certs .cert-card:hover .cert-logo{transform:none}}
+#certs .cert-heading{display:block;position:relative}
+#certs .cert-heading>div{width:100%}
+#certs .cert-heading p{padding-right:155px}
+#certs .cert-total{position:absolute;right:0;bottom:0}
+#certs .cert-arrow{flex:none}
+#certs .cert-chevron{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);flex:none;margin-top:-5px}
+#certs .cert-more[open] .cert-chevron{transform:rotate(225deg);margin-top:5px}
+@media(max-width:680px){#certs .cert-heading p{padding-right:0}#certs .cert-total{position:static;display:inline-block;margin-top:10px}}

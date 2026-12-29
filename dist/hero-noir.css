@@ -1,0 +1,129 @@
+/* Minimal cinematic portrait hero. The reference informs contrast, scale and
+   atmosphere; the content, graphical composition and UI remain original. */
+:root #intro.hero-noir.hero{
+ position:relative;isolation:isolate;min-height:clamp(630px,calc(100svh - 140px),770px);
+ grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+ gap:clamp(22px,5vw,85px);padding-block:34px 45px;
+}
+:root[data-theme="dark"] #intro.hero-noir.hero::before{
+ inset:-2px calc(50% - 50vw) 0!important;opacity:1!important;
+ background:linear-gradient(180deg,#060607 0%,#060607 86%,transparent 100%),
+ radial-gradient(ellipse at 19% 49%,#40101280,transparent 46%)!important;
+ z-index:-1;mask-image:linear-gradient(#000 0 91%,transparent 100%);border-radius:0;
+}
+:root[data-theme="light"] #intro.hero-noir.hero::before{background:radial-gradient(ellipse at 24% 46%,#ba692a18,transparent 49%)!important;}
+:root #intro.hero-noir .portrait-area.command-chamber{
+ height:clamp(505px,49vw,660px);max-width:680px;--chamber-bottom:54px;
+ overflow:visible;background:transparent!important;box-shadow:none!important;filter:none;
+}
+:root #intro.hero-noir .chamber-backplate{
+ inset:-5% -12% 0;clip-path:none;z-index:0;overflow:visible;background:transparent;box-shadow:none;
+}
+:root #intro.hero-noir .chamber-backplate::before{
+ inset:0;
+ background:radial-gradient(ellipse at 35% 39%,#981b252b 0%,#6e22151b 35%,transparent 72%),
+ radial-gradient(ellipse at 10% 47%,#d82e2119,transparent 57%);
+ transform:translate3d(var(--chamber-parallax-x,0px),var(--chamber-parallax-y,0px),0);
+}
+:root #intro.hero-noir :is(.chamber-frame,.chamber-lights,.chamber-backplate::after){display:none!important}
+:root #intro.hero-noir .command-chamber .hero-3d-canvas{
+ top:1%;left:-5%;width:108%;height:calc(100% - var(--chamber-bottom));z-index:1;
+ opacity:.43; filter:drop-shadow(0 0 9px #ea8c2b44) drop-shadow(0 1px 9px #47e5ff44);
+ mask-image:radial-gradient(ellipse at 51% 44%,black 0%,#000b 50%,transparent 78%);
+}
+:root[data-theme="light"] #intro.hero-noir .command-chamber .hero-3d-canvas{opacity:.60}
+:root #intro.hero-noir .command-chamber .photo{
+ inset:-4% -5% 22px -8%;z-index:3;overflow:visible;
+ mask-image:linear-gradient(0deg,transparent 0%,#0008 8%,#000 23%,#000 100%);
+}
+:root #intro.hero-noir .command-chamber .photo img{
+ position:absolute;inset:0;object-fit:contain;object-position:center bottom;width:100%;height:100%;max-width:none;max-height:none;
+}
+:root #intro.hero-noir .portrait-noir{display:none}
+:root[data-theme="dark"] #intro.hero-noir .portrait-original{display:none}
+:root[data-theme="dark"] #intro.hero-noir .portrait-noir{display:block;filter:drop-shadow(-15px 5px 21px #5b0c152b) drop-shadow(10px 3px 18px #df99411b)}
+:root[data-theme="light"] #intro.hero-noir .portrait-original{display:block;filter:drop-shadow(-7px 10px 20px #361c2b34)}
+:root #intro.hero-noir .command-chamber .portrait-console{
+ left:0;right:0;bottom:0;z-index:7;height:var(--chamber-bottom);background:none;box-shadow:none;
+ border:0;border-radius:0;padding:6px 0 0;gap:16px;
+}
+:root #intro.hero-noir .command-chamber .portrait-name{align-items:flex-end}
+:root[data-theme="light"] #intro.hero-noir .command-chamber .portrait-name span{color:var(--muted)!important}
+:root[data-theme="light"] #intro.hero-noir .command-chamber .hero-reactor-launch{background:#fffaf3;border-color:#6f8e945c}
+:root[data-theme="light"] #intro.hero-noir .command-chamber .hero-reactor-launch span{color:#095c70;text-shadow:none}
+:root #intro.hero-noir .command-chamber .hero-reactor-launch{
+ border-radius:6px;padding-right:12px;background:color-mix(in srgb,var(--bg) 71%,transparent);
+}
+:root #intro.hero-noir .command-chamber .hero-reactor-launch canvas{width:43px;height:43px}
+:root #intro.hero-noir .hcopy{max-width:610px}
+:root #intro.hero-noir .hcopy::after{display:none}
+:root #intro.hero-noir h1{
+ font-size:clamp(4.1rem,6.3vw,6.5rem);font-weight:710;letter-spacing:-.065em;line-height:.98;margin-bottom:23px;
+}
+:root[data-theme="dark"] #intro.hero-noir h1{color:#f5f0e9}
+:root[data-theme="dark"] #intro.hero-noir h1 span{color:#f5b95c;text-shadow:0 0 18px #e89a4a60}
+:root #intro.hero-noir .intro-name{font-size:13px;letter-spacing:.16em}
+:root #intro.hero-noir .hero-statement{font-weight:570;font-size:clamp(1.65rem,2.25vw,2.45rem);letter-spacing:-.035em}
+:root[data-theme="dark"] #intro.hero-noir .lead{color:#bfb9b5}
+:root[data-theme="dark"] #intro.hero-noir .availability{background:#060607;border-color:#a56f395e}
+:root[data-theme="dark"] #intro.hero-noir .hero-actions .primary{
+ background:linear-gradient(125deg,#e55046,#b9232c);border-color:#e46255;box-shadow:0 13px 32px #770b103f;color:white;
+}
+:root[data-theme="dark"] #intro.hero-noir .hero-actions .secondary{background:#101011;border-color:#8d6a5168;color:#f2d7b5}
+:root[data-theme="dark"] #intro.hero-noir .socials a{color:#b8ada4}
+:root #intro.hero-noir .hero-actions .primary:hover{box-shadow:0 0 25px #b6293b55}
+:root #intro.hero-noir::after{
+ content:"";position:absolute;right:-2%;bottom:7%;width:clamp(64px,10vw,145px);aspect-ratio:1;pointer-events:none;z-index:-1;opacity:.64;
+ background:linear-gradient(135deg,transparent 44%,#aa1d2b 44% 50%,transparent 50%) 0 100%/75% 75% no-repeat,
+ linear-gradient(135deg,transparent 48%,#e4a457 48% 55%,transparent 55%) 100% 100%/77% 77% no-repeat;
+ mask-image:linear-gradient(145deg,transparent 0%,black 62%);
+}
+@media(max-width:1050px){
+ :root #intro.hero-noir.hero{min-height:0;gap:clamp(24px,4vw,52px)}
+ :root #intro.hero-noir .portrait-area.command-chamber{height:clamp(425px,53vw,560px)}
+ :root #intro.hero-noir h1{font-size:clamp(3.45rem,7vw,5.5rem)}
+}
+@media(max-width:760px){
+ :root #intro.hero-noir.hero{grid-template-columns:1fr;min-height:0;padding-block:15px 42px;gap:25px}
+ :root #intro.hero-noir .portrait-area.command-chamber{height:clamp(365px,108vw,510px);max-width:510px;--chamber-bottom:50px}
+ :root #intro.hero-noir .command-chamber .photo{inset:0 -1% 16px;overflow:hidden}
+ :root #intro.hero-noir .command-chamber .hero-3d-canvas{left:0;width:100%}
+ :root #intro.hero-noir .command-chamber .portrait-console{padding:4px 0 0}
+ :root #intro.hero-noir .command-chamber .hero-reactor-launch canvas{width:38px;height:38px}
+ :root #intro.hero-noir h1{font-size:clamp(3.7rem,13vw,5.5rem)}
+ :root #intro.hero-noir .hero-statement{font-size:clamp(1.55rem,5.8vw,2.2rem)}
+ :root #intro.hero-noir::after{right:0;bottom:1%}
+ :root #intro.hero-noir .chamber-backplate{inset:-2% 0 0}
+}
+@media(prefers-reduced-motion:reduce){:root #intro.hero-noir .chamber-backplate::before{transform:none}}
+
+/* Requested clean black photograph background, in both modes. Keep the image
+   assets transparent so the face, clothing and studio rim light are not changed. */
+:root[data-theme="dark"] #intro.hero-noir.hero::before{
+ background:#000!important;mask-image:linear-gradient(#000 0 94%,transparent 100%);
+}
+:root #intro.hero-noir .portrait-black :is(.chamber-backplate,.chamber-frame,.chamber-lights,.portrait-disc,.portrait-grid,.hero-3d-canvas,.fx-scene){
+ display:none!important;
+}
+:root #intro.hero-noir .portrait-black .photo{
+ background:#000!important;mask-image:none;overflow:hidden;
+}
+:root #intro.hero-noir .portrait-black .photo img{
+ mask-image:linear-gradient(0deg,transparent 0%,#0008 7%,#000 20%);
+ transform:translate3d(var(--plain-photo-x,0px),var(--plain-photo-y,0px),0) scale(var(--plain-photo-scale,1));
+ transition:transform .65s cubic-bezier(.19,.8,.28,1);filter:none;
+}
+:root[data-theme="dark"] #intro.hero-noir .portrait-black .photo img{filter:none;}
+:root[data-theme="light"] #intro.hero-noir .portrait-black .photo{
+ inset:0 0 calc(var(--chamber-bottom) + 8px);border-radius:6px;
+}
+:root[data-theme="light"] #intro.hero-noir .portrait-black .photo .portrait-original{filter:none;}
+@media(max-width:760px){
+ :root[data-theme="dark"] #intro.hero-noir .portrait-black .photo{inset:0 0 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root #intro.hero-noir .portrait-black .photo img{transform:none!important;transition:none!important}
+}
+
+/* Keep the portrait metadata aligned without an assistant launcher. */
+:root #intro.hero-noir .command-chamber .portrait-console{justify-content:flex-end}

@@ -1,0 +1,68 @@
+/* Professional motion system. Static visual themes retain their identities. */
+:root[data-theme="light"] body{
+  background:linear-gradient(150deg,#f7fbf9 0%,#edf7f4 44%,#f5f3fc 100%);
+  background-attachment:fixed;
+}
+:root[data-theme="dark"] body{
+  background:linear-gradient(152deg,#100b0e 0%,#151013 53%,#1b1012 100%);
+  background-attachment:fixed;
+}
+:root[data-spectrum="studio-lilac-light"] #intro.hero-noir.hero::before{
+  background:linear-gradient(110deg,#f1faf7 8%,#edf7f5 60%,#f0edf9 100%)!important;
+}
+:root[data-spectrum="studio-lilac-light"] #intro.hero-noir .studio-orbit{
+  transform:none;transition:none;
+}
+:root[data-spectrum="studio-lilac-light"] #intro.hero-noir .studio-orbit-line{
+  opacity:.42;box-shadow:none;
+}
+:root .hero-noir .photo img{transition:none!important;will-change:auto!important}
+:root #intro.hero-noir .portrait-black .photo img{transform:none!important}
+:root .portrait-grid::after,:root .portrait-disc::before,
+:root .journey-node::before,:root .journey-node::after{animation:none!important}
+/* Fallback guard: decorative animation surfaces and ambient controls are gone. */
+.fx-cursor,.portfolio-particle-bg,.hero-3d-canvas,.studio-3d-canvas,
+.chapter-canvas,.fx-scene,#theme-flash,#particleMotion{display:none!important}
+#journey .journey-timeline::after{transform:scaleY(1);box-shadow:none;opacity:.75}
+#journey .journey-card{transform:none;transform-style:flat}
+#journey .journey-card::after{display:none}
+#journey .journey-node::before,#journey .journey-node::after{display:none}
+#skills .skills .skill-tile,.specialties .expertise-card,.logo-object{
+  transform-style:flat;
+}
+#skills .skill-tile::before,#skills .skill-tile::after,.logo-object::before,.logo-object::after{animation:none!important;display:none}
+#skills .skills .skill-tile .skill-logo,#skills .skills .skill-tile .skill-label,
+.logo-object > .link-logo,.logo-object > .expertise-glyph{transform:none!important;transition:transform .2s ease}
+#skills .skills .skill-tile{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background-color .2s ease}
+.logo-object{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;box-shadow:0 1px 0 var(--logo-edge),0 2px 5px var(--logo-shadow),inset 0 1px 0 rgba(var(--logo-light),.5)}
+.specialties .expertise-card{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;box-shadow:0 3px 10px var(--expertise-shadow)}
+.specialties .expertise-card::after{display:none}
+.rc.project-card,.card,.primary,.secondary,.nav-resume,.theme,.journey-card,.cert-card,.stats>div{
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background-color .2s ease,color .2s ease;
+}
+.project-cover{transition:filter .22s ease}
+:root :is(.project-card,.card,.stats>div,.cert-card,.journey-card,.expertise-card):hover{filter:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :root .rc.project-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
+  :root .rc.project-card:hover .project-cover{transform:none;filter:none}
+  #skills .skills .skill-tile:hover,#skills .skills .skill-tile.skill-hover{transform:translateY(-2px);box-shadow:0 5px 14px var(--skill-elevation)}
+  .specialties .expertise-card:hover{transform:translateY(-2px);box-shadow:0 6px 15px var(--expertise-shadow)}
+  :root :is(.logo-link,.project-platform,.project-tech-item,.expertise-card):hover > .logo-object,
+  :root .logo-link:focus-visible > .logo-object{
+    transform:translateY(-1px) scale(1.035);border-color:var(--logo-border);
+    box-shadow:0 3px 7px var(--logo-shadow);
+  }
+  :root #certs .cert-card:hover .cert-logo{transform:translateY(-2px);box-shadow:0 5px 12px color-mix(in srgb,var(--ink) 12%,transparent)}
+  :root :is(.primary,.secondary,.nav-resume):hover{transform:translateY(-1px)}
+  :root #journey .journey-card:hover{transform:none}
+}
+@keyframes professional-fade{
+  from{opacity:.68;translate:0 7px}
+  to{opacity:1;translate:0 0}
+}
+.professional-arrival{animation:professional-fade 300ms cubic-bezier(.2,.7,.2,1) both}
+.professional-arrival:focus-within{animation:none}
+@media(prefers-reduced-motion:reduce){
+  .professional-arrival{animation:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

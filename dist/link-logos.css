@@ -1,0 +1,27 @@
+/* Small brand marks preserve the current typographic hierarchy and button sizes. */
+.logo-link{display:inline-flex;align-items:center;gap:.43em;vertical-align:middle}
+.logo-link>span{min-width:0}
+.link-logo{display:inline-block;flex:0 0 auto;width:1.12em;height:1.12em;object-fit:contain;vertical-align:middle;transition:transform .24s ease,filter .24s ease}
+.logo-link:hover>.link-logo,.logo-link:focus-visible>.link-logo{transform:translateY(-1px) scale(1.12)}
+.link-logo--linkedin{background:#fff;border-radius:2px}
+.socials,.foot .links{flex-wrap:wrap;align-items:center}
+:root #intro .socials{column-gap:18px;row-gap:10px}
+.socials .link-logo,.foot .links .link-logo{width:18px;height:18px}
+.project-meta .project-platform{gap:5px;white-space:nowrap}
+.project-meta .project-platform::before{content:none;display:none}
+.project-platform .link-logo{width:15px;height:15px}
+.project-btn.logo-link{gap:7px}
+.project-btn .link-logo{width:16px;height:16px}
+.project-tech-logos{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px}
+.project-tech-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.project-tech-item:not(:last-child)::after{content:"·";margin-left:2px;opacity:.55}
+.project-tech-item .link-logo{width:13px;height:13px}
+:root[data-theme="dark"] :is(.link-logo--github,.link-logo--vercel,.link-logo--render,.link-logo--threejs){filter:brightness(0) invert(1)}
+/* Primary actions use currentColor outline symbols; brand colored logos are retained. */
+@media (max-width:480px){
+ :root #intro .socials{column-gap:13px;row-gap:11px}
+ .socials .link-logo,.foot .links .link-logo{width:16px;height:16px}
+ .project-btn.logo-link{gap:5px}
+ .project-btn .link-logo{width:15px;height:15px}
+}
+@media (prefers-reduced-motion:reduce){.link-logo{transition:none}.logo-link:hover>.link-logo,.logo-link:focus-visible>.link-logo{transform:none}}

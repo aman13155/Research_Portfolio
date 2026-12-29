@@ -1,0 +1,203 @@
+/* Sky Flight: a bright atmospheric alternative to the black/red armor mode.
+   Every override is scoped to the light palette; print and dark are unchanged. */
+@media screen{
+:root[data-spectrum="sky-flight-light"]{
+ --sky-x:0px;--sky-y:0px;--sky-scroll:0px;
+ --sky-scene:url("assets/sky-flight.webp");
+}
+:root[data-spectrum="sky-flight-light"] .bar{
+ background:rgba(234,248,253,.9);border-bottom:1px solid #b2d7e5;
+ box-shadow:0 8px 30px #125e8b20;
+}
+:root[data-spectrum="sky-flight-light"] .theme-trigger{
+ border-color:#86bed4;background:#f3fbff;color:#103f59;
+}
+:root[data-spectrum="sky-flight-light"] .theme-mode-symbol{
+ border-color:#60b6d4;color:#126f98;box-shadow:inset 0 0 7px #8bd9f44a,0 0 9px #a6ecff;
+}
+:root[data-spectrum="sky-flight-light"] .cinema-atmosphere{
+ background:linear-gradient(180deg,#d7edf66b,#e5f4f9c9 75%,#e4f2f9e8),var(--sky-scene) center/cover no-repeat;
+}
+:root[data-spectrum="sky-flight-light"] .cinema-atmosphere::after{
+ background:linear-gradient(115deg,#eaf7fe20,transparent 45%,#eaf7fe80);
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir.hero::before{
+ inset:-2px calc(50% - 50vw) -48px!important;z-index:-1;opacity:1!important;
+ background:
+  linear-gradient(90deg,#05547714 0%,#d4f1fb18 40%,#daf3fb9e 57%,#eaf8ffb8 100%),
+  linear-gradient(0deg,#e4f2f9 0%,#e4f2f900 23%,#e4f2f900 89%,#d1edf51a 100%),
+  var(--sky-scene) calc(50% + var(--sky-x)) calc(49% + var(--sky-y) + var(--sky-scroll))/cover no-repeat!important;
+ filter:none!important;mask-image:none;border-radius:0;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir::after{display:none}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hcopy{
+ max-width:610px;color:#072f45;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir h1{
+ color:#072f45;letter-spacing:-.065em;text-shadow:0 2px 24px #eaf8ff70;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir h1 span{color:#096f9b}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .lead{color:#193f54}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .intro-name{color:#095c7c}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .availability{
+ color:#075775;background:#edfaffd9;border:1px solid #72aabe;
+ box-shadow:0 5px 20px #1a6b8b1c;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .availability i{background:#168b78;box-shadow:0 0 9px #7de7d7}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions .primary,
+:root[data-spectrum="sky-flight-light"] :is(.nav-resume,.assistant-toggle){
+ background:linear-gradient(135deg,#087da8,#135e87);
+ color:#fff;border:1px solid #1275a0;box-shadow:0 8px 26px #075d8b38;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions .primary:hover{box-shadow:0 0 24px #1399cf65}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions .secondary{background:#f4fbffd6;color:#103d56;border-color:#80b7cc}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .socials a{color:#123d54}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .portrait-black .photo{
+ border-radius:0;border:0;box-shadow:none;
+ background:transparent!important;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .command-chamber .portrait-name span{color:#193f54!important}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .command-chamber .hero-reactor-launch{background:#f3fbffed;border-color:#8bb9cc}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .command-chamber .hero-reactor-launch span{color:#0e6385}
+:root[data-spectrum="sky-flight-light"] :is(.impact,.specialties,.gallery-controls,.resume-jump){
+ background:color-mix(in srgb,#f7fcff 84%,transparent);border-color:#a6cfdf;
+}
+:root[data-spectrum="sky-flight-light"] .cinema-chapter :is(.chapter-heading,.chapter-gallery,.chapter-about,.foot-intro){
+ background:linear-gradient(115deg,#f7fcffed,#cbe7f6b0);
+ border-color:#9fcfdf;box-shadow:0 14px 36px #115b7f19,inset 0 1px 0 #fff;
+}
+:root[data-spectrum="sky-flight-light"] :is(.rc.project-card,.skills>div,.tl>div,.pubs>div,.card,.certs li,.cs details,.repo-directory){
+ background:color-mix(in srgb,#fff 93%,transparent);
+ border-color:#b1d4e1;box-shadow:0 12px 35px #215a7718;
+}
+:root[data-spectrum="sky-flight-light"] .chapter-section::after{
+ background:linear-gradient(90deg,#3b97bd,#b3e9fa,transparent 85%);height:2px;
+}
+:root[data-spectrum="sky-flight-light"] .reactor-button-glyph{
+ border:1px solid #c8f4ff;background:radial-gradient(circle,#fff 0 14%,#89dcf2 15% 26%,#11688a 28% 46%,#c9faff 48% 57%,#11668b 59% 76%,#7bd7f3 78%);box-shadow:0 0 12px #a8f0ff;
+}
+:root[data-spectrum="sky-flight-light"] .assistant{
+ width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 110px);overflow:auto;border-radius:14px;
+ background:#f5fcff;border-color:#89bbd0;box-shadow:0 14px 55px #1c597c35;
+}
+:root[data-spectrum="sky-flight-light"] .assistant-head b{color:#08678c}
+:root[data-spectrum="sky-flight-light"] .jarvis-optics{background:linear-gradient(145deg,#e3f4fd,#bddfed);border-color:#97c8dc}
+:root[data-spectrum="sky-flight-light"] .resume-page{
+ background:linear-gradient(180deg,#d8eef7a8 0%,#e5f3f9 760px),var(--sky-scene) center top/100% auto no-repeat;
+}
+:root[data-spectrum="sky-flight-light"] .resume-document{box-shadow:0 18px 55px #165c7e20;border-color:#b0d0df}
+:root[data-spectrum="sky-flight-light"] .resume-portrait{background:transparent;border-color:transparent}
+@media(max-width:760px){
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir.hero::before{
+  background:linear-gradient(180deg,#bae3f315 0%,#e7f6faca 50%,#e4f2f9 100%),var(--sky-scene) center top/auto 88% no-repeat!important;
+ }
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .hcopy{max-width:100%}
+}
+}
+
+/* Daylight editorial hero: pearl glass, airy cloud color, understated cobalt.
+   The photo remains a transparent cutout and the live parallax is preserved. */
+@media screen{
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir.hero{
+  min-height:clamp(600px,calc(100svh - 106px),730px);
+  align-items:center;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+  gap:clamp(26px,4.2vw,76px);padding-block:clamp(20px,3vw,40px) 36px;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir.hero::before{
+  inset:-2px calc(50% - 50vw) -36px!important;
+  background:
+    radial-gradient(ellipse at 24% 18%,#fff9 0%,#e9f5fc38 48%,transparent 72%),
+    linear-gradient(102deg,#e7f3f96b 0%,#d9edf56b 35%,#f5faffb8 63%,#f8fcfff2 100%),
+    linear-gradient(0deg,#e4f2f9 0%,#f8fcff00 26%,#f8fcff00 82%,#f4fbff36 100%),
+    var(--sky-scene) calc(50% + var(--sky-x)) calc(49% + var(--sky-y) + var(--sky-scroll))/cover no-repeat!important;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .portrait-area.command-chamber{
+  height:clamp(470px,43vw,630px);
+  align-self:center;max-width:710px;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .portrait-black .photo{
+  inset:-1% -1% 54px;overflow:hidden;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .portrait-black .photo img{
+  mask-image:linear-gradient(0deg,transparent 0%,#0009 8%,#000 22%);
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hcopy{
+  width:100%;max-width:690px;padding:clamp(23px,3vw,44px);
+  border:1px solid #fff9;border-radius:26px;
+  background:linear-gradient(142deg,#ffffffed 0%,#f7fcffcf 65%,#eef9ff9c 100%);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  box-shadow:0 22px 72px #39799a16,inset 0 1px 0 #fff;
+  color:#233e51;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .availability{
+  display:inline-flex;max-width:100%;margin-bottom:19px;
+  font-size:13px;line-height:1.4;font-weight:680;letter-spacing:0;
+  color:#32635c;background:#e5f6f2;border-color:#b8ded6;box-shadow:none;
+  border-radius:99px;padding:8px 12px;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .availability i{background:#329b81;box-shadow:none}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .intro-name{
+ color:#43788e;font-size:13px;letter-spacing:.13em;font-weight:700;margin-bottom:15px;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir h1{
+  font-size:clamp(3.65rem,5.15vw,6rem);line-height:.99;font-weight:710;letter-spacing:-.066em;
+  color:#23485d;margin-bottom:19px;text-shadow:none;
+  background:linear-gradient(123deg,#233f50 5%,#2e6684 58%,#327c9e 100%);
+  background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir h1 span{
+ color:#5fa4bf;-webkit-text-fill-color:#5fa4bf;text-shadow:none;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-statement{
+ font-size:clamp(1.4rem,2.06vw,2.13rem);font-weight:600;line-height:1.21;
+ letter-spacing:-.025em;color:#345c73;margin:0 0 16px;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .lead{
+ color:#486576;font-size:clamp(1rem,1.3vw,1.14rem);line-height:1.7;margin:0;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions{
+ margin-top:24px;gap:12px;flex-wrap:wrap;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions a{
+ border-radius:11px;padding:12px 19px;font-size:15px;font-weight:700;min-height:46px;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions .primary{
+ background:linear-gradient(135deg,#c5e5f5,#9fd0e8);border-color:#91c3dc;
+ color:#153e54;box-shadow:0 6px 18px #4788a824;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions .primary:hover{
+ background:linear-gradient(135deg,#d3ebf8,#9fd8ed);box-shadow:0 8px 24px #4285af3d;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-actions .secondary{
+ background:#fff;border-color:#c7dce8;color:#31596e;box-shadow:none;
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .socials{
+ margin-top:22px;padding-top:17px;border-top:1px solid #cfe4ee;gap:clamp(14px,2vw,23px);
+}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .socials a{color:#42677c;font-size:14px;font-weight:650}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .command-chamber .portrait-name span{color:#355f74!important;}
+:root[data-spectrum="sky-flight-light"] #intro.hero-noir .command-chamber .hero-reactor-launch{
+  background:#f7fdffba;border-color:#c5e2ed;box-shadow:0 5px 16px #39799a14;
+}
+@media(max-width:1050px){
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir.hero{min-height:0;gap:22px;padding-block:28px 38px}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .portrait-area.command-chamber{height:clamp(395px,48vw,530px)}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .hcopy{padding:25px}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir h1{font-size:clamp(3.15rem,6vw,5.1rem)}
+}
+@media(max-width:760px){
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir.hero{
+   grid-template-columns:1fr;gap:13px;padding-block:10px 30px;
+ }
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir.hero::before{
+   background:linear-gradient(180deg,#dceff593 0%,#e9f5fac9 47%,#e4f2f9 100%),var(--sky-scene) center top/auto 75% no-repeat!important;
+ }
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .portrait-area.command-chamber{height:clamp(345px,92vw,465px);max-width:510px}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .portrait-black .photo{inset:0 0 47px}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .hcopy{padding:24px 20px;border-radius:20px;max-width:none}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir h1{font-size:clamp(3.55rem,12vw,5.85rem)}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .hero-statement{font-size:clamp(1.55rem,5.8vw,2rem)}
+ :root[data-spectrum="sky-flight-light"] #intro.hero-noir .socials{flex-wrap:wrap;margin-top:19px;padding-top:15px}
+}
+}

@@ -1,0 +1,33 @@
+/* A continuous page-wide canvas under every portfolio section. */
+.particle-bg-enabled body{position:relative;isolation:isolate}
+.portfolio-particle-bg{
+  position:fixed;inset:0;width:100%;height:100%;z-index:-1;
+  display:block;pointer-events:none;user-select:none;
+}
+.particle-bg-enabled footer#contact{
+  background:color-mix(in srgb,var(--panel) 77%,transparent);
+}
+.particle-toggle.theme{
+  width:43px;min-width:43px;flex:0 0 43px;padding:0;
+  display:grid;place-items:center;line-height:1;
+}
+.particle-toggle:disabled{opacity:.55;cursor:default}
+.particle-icon{width:17px;height:17px;display:block;position:relative}
+.particle-icon:before,.particle-icon:after{
+  content:"";position:absolute;display:block;
+  top:2.5px;bottom:2.5px;background:currentColor;border-radius:1.5px;width:3.5px;
+}
+.particle-icon:before{left:4px}.particle-icon:after{right:4px}
+.particle-toggle[data-playing="false"] .particle-icon:before{
+  width:0;height:0;top:2.5px;bottom:auto;left:5px;
+  background:none;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:9px solid currentColor;border-radius:0;
+}
+.particle-toggle[data-playing="false"] .particle-icon:after{display:none}
+@media(max-width:760px){
+  .particle-toggle.theme{width:36px;min-width:36px;flex-basis:36px}
+}
+@media(max-width:410px){
+  .particle-bg-enabled .brand span:not(.mark){display:none}
+  .particle-bg-enabled .navactions{gap:5px}
+}
+@media print{.portfolio-particle-bg,.particle-toggle{display:none!important}}

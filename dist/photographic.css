@@ -1,0 +1,87 @@
+/* Photographic art direction: conceptual photographs, with all actual content,
+   portrait, school photos, Three.js scene and GSAP motion retained. */
+.cinematic-enabled .hero::before{
+  background:
+    linear-gradient(90deg,#050915ee 0%,#050915c9 28%,#05091566 60%,#05091538 100%),
+    linear-gradient(0deg,#050915 0%,transparent 23%,transparent 82%,#05091599 100%),
+    url("assets/photo-hero.webp") 70% center/cover no-repeat;
+  inset:0 -17px -20px;
+  opacity:.95;
+  filter:saturate(.93);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 90%,transparent 100%);
+}
+:root[data-theme="light"].cinematic-enabled .hero::before{
+  background:
+    linear-gradient(90deg,#edf4faf2 0%,#edf4fade 40%,#edf4fa85 75%,#edf4fa66 100%),
+    linear-gradient(0deg,#edf4fa 0%,transparent 34%,transparent 81%,#edf4fa9c 100%),
+    url("assets/photo-hero.webp") 70% center/cover no-repeat;
+}
+.cinematic-enabled .hero .portrait-area{
+  background:
+    linear-gradient(0deg,#030815 2%,#07132454 55%,#0b203a22 100%),
+    linear-gradient(135deg,#08162866,#10284c40),
+    url("assets/photo-hero.webp") 75% center/cover no-repeat;
+}
+.cinematic-enabled .hero .portrait-area .fx-scene{opacity:.48}
+.cinematic-enabled .hero .portrait-grid{opacity:.42}
+.cinematic-enabled .hero .hcopy{position:relative;z-index:2}
+:root[data-theme="dark"] .hero .hcopy .role-title,
+:root[data-theme="dark"] .hero .hcopy .intro-copy{text-shadow:0 2px 15px #050915}
+.cinematic-enabled .project-cover{
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat;
+  filter:saturate(.96) contrast(1.04);
+}
+.cinematic-enabled .project-card:hover .project-cover{filter:saturate(1.06) contrast(1.04)}
+.cover-0{background-image:url("assets/photo-project-00.webp")}
+.cover-1{background-image:url("assets/photo-project-01.webp")}
+.cover-2{background-image:url("assets/photo-project-02.webp")}
+.cover-3{background-image:url("assets/photo-project-03.webp")}
+.cover-4{background-image:url("assets/photo-project-04.webp")}
+.cover-5{background-image:url("assets/photo-project-05.webp")}
+.cover-6{background-image:url("assets/photo-project-06.webp")}
+.cover-7{background-image:url("assets/photo-project-07.webp")}
+.cover-8{background-image:url("assets/photo-project-08.webp")}
+.cover-9{background-image:url("assets/photo-project-09.webp")}
+.cover-10{background-image:url("assets/photo-project-10.webp")}
+.cover-11{background-image:url("assets/photo-project-11.webp")}
+#projects{--chapter-photo:url("assets/photo-section-projects.webp")}
+#about{--chapter-photo:url("assets/photo-section-about.webp")}
+#publications{--chapter-photo:url("assets/photo-section-research.webp")}
+#casestudies{--chapter-photo:url("assets/photo-section-case-studies.webp")}
+#experience{--chapter-photo:url("assets/photo-section-experience.webp")}
+#skills{--chapter-photo:url("assets/photo-section-skills.webp")}
+#education{--chapter-photo:url("assets/photo-section-education.webp")}
+#certs{--chapter-photo:url("assets/photo-section-certifications.webp")}
+#journey{--chapter-photo:url("assets/photo-section-journey.webp")}
+#contact{--chapter-photo:url("assets/photo-section-contact.webp")}
+/* Each chapter uses a genuine-looking photographed backdrop underneath the
+   animated geometry. The image's perspective shifts independently on scroll. */
+.cinema-chapter .chapter-visual{
+  background:
+    linear-gradient(110deg,#050b1a80,#050b1a3a 44%,#050b1a48),
+    radial-gradient(ellipse at center,color-mix(in srgb,var(--chapter-color) 13%,transparent),transparent 75%),
+    var(--chapter-photo) calc(50% + var(--lens-panel-x,0px)*.3) calc(50% + var(--lens-panel-y,0px)*.22)/cover no-repeat;
+  border-color:color-mix(in srgb,var(--chapter-color) 38%,transparent);
+  isolation:isolate;
+  box-shadow:0 0 25px color-mix(in srgb,var(--chapter-color) 18%,transparent),inset 0 0 23px #0713219c;
+}
+.cinema-chapter .chapter-canvas{
+  opacity:.76;
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--chapter-color) 58%,transparent));
+}
+:root[data-theme="light"] .cinema-chapter .chapter-visual{
+  background:
+    linear-gradient(110deg,#e6f4fa60,#e6f4fa25 44%,#e6f4fa46),
+    radial-gradient(ellipse at center,#f4f9f868,transparent 79%),
+    var(--chapter-photo) calc(50% + var(--lens-panel-x,0px)*.3) calc(50% + var(--lens-panel-y,0px)*.22)/cover no-repeat;
+}
+:root[data-theme="light"] .cinema-chapter .chapter-canvas{opacity:.85}
+@media(max-width:760px){
+  .cinematic-enabled .hero::before{inset:0 -12px -12px;background-position:center,center,75% center;opacity:.78}
+  .cinema-chapter .chapter-canvas{opacity:.65}
+}
+@media(prefers-reduced-motion:reduce),print{
+  .cinema-chapter .chapter-visual{background-position:center!important}
+}

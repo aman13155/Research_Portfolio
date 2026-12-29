@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.64in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pdfmapfile{+lm.map}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{titlesec}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0pt,topsep=1pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\newcommand{\project}[3]{\textbf{#1} #2\\[-1pt]#3\par\vspace{2pt}}
+\newcommand{\entry}[3]{\textbf{#1}\hfill #2\\#3\par}
+\hypersetup{pdftitle={Aman Tarikere - Resume},pdfauthor={Aman Tarikere},pdfsubject={AI/ML Engineer and Full-Stack Developer}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Aman Tarikere}\\[3pt]
+{\large AI/ML Engineer and Full-Stack Developer}\\[3pt]
+Karnataka, India \textbar{} \href{mailto:Amantarikere1@gmail.com}{Amantarikere1@gmail.com}\\
+\href{https://a-man.live/}{a-man.live} \textbar{} \href{https://github.com/aman13155}{github.com/aman13155} \textbar{} \href{https://www.linkedin.com/in/aman-aa311a215/}{LinkedIn} \textbar{} \href{https://orcid.org/0009-0006-9678-9449}{ORCID}
+\end{center}
+\section{Professional Summary}
+MCA graduate with practical experience in artificial intelligence, machine learning, deep learning, bioinformatics, retrieval-augmented generation (RAG), and full-stack development. Builds data-driven applications from research and experimentation through deployment. Seeking entry-level AI/ML engineering opportunities and research collaboration.
+
+\section{Technical Skills}
+\textbf{Programming:} Python, Java, C, C++, PHP, R, JavaScript\\
+\textbf{AI and Machine Learning:} Machine learning, deep learning, NLP, computer vision, TensorFlow, Keras, PyTorch, Scikit-learn\\
+\textbf{Generative AI and RAG:} Retrieval-Augmented Generation (RAG), LangChain, FAISS, Pinecone, QLoRA, Qwen, Groq, Gradio, Hugging Face embeddings, PDF retrieval, PyPDF, PyMuPDF, RapidOCR, ONNX Runtime\\
+\textbf{Data Science:} Pandas, NumPy, Matplotlib, Seaborn, EDA, feature engineering\\
+\textbf{Bioinformatics:} Scanpy, AnnData, GEARS, BioLord, scGPT, Geneformer, Perturb-seq\\
+\textbf{Web Development:} React, HTML, CSS, Node.js, Express, Flask, FastAPI, Uvicorn, REST APIs, Three.js, Axios, Anime.js\\
+\textbf{Databases and Tools:} MySQL, MongoDB, Git, GitHub, Jupyter Notebook, VS Code, Docker, Vercel, Render, GitHub Pages, Hugging Face Spaces\\
+\textbf{Security and IoT:} Cloud security, SHA-256, Arduino, NodeMCU, sensors
+
+\section{Experience}
+\entry{Data Analytics Intern}{Sep--Oct 2024}{Unified Mentor, Remote}
+\begin{itemize}
+\item Cleaned and preprocessed Netflix data using Python, Pandas and NumPy, handling missing values and duplicates.
+\item Analyzed content types, genres and yearly additions; created visualizations using Matplotlib, Seaborn and WordCloud.
+\end{itemize}
+\entry{IoT Intern}{May--Jun 2024}{Innovant IT Solutions, Shivamogga}
+\begin{itemize}
+\item Built a contactless automated door opener using NodeMCU, an IR sensor, servo motor and buzzer.
+\item Programmed sensor input, door movement and alert coordination.
+\end{itemize}
+
+\section{Education}
+\entry{Master of Computer Applications (MCA)}{2024--2026}{University of Mysore, Manasagangotri Campus \textbar{} 78.40\%}
+\entry{Bachelor of Computer Applications (BCA)}{2021--2024}{Sahyadri Science College, Kuvempu University \textbar{} CGPA: 7.45/10}
+
+\section{Selected Projects}
+\project{Single-Cell Gene Perturbation Prediction}{[\href{https://github.com/aman13155/Single-Cell-Gene-Expression-Prediction}{GitHub} | \href{https://huggingface.co/spaces/Aman1395/gene-perturbation-predictor}{Demo}]}{Benchmarked attention-based gene-expression prediction on the Adamson Perturb-seq dataset (65,899 cells, 5,060 genes, 82 perturbations); reported R-squared of 0.7158 and RMSE of 0.3349 in the evaluated setting. Python, Scanpy, AnnData.}
+\project{CS Atlas -- AI Study Platform}{[\href{https://github.com/aman13155/ai-rag-chatbot}{GitHub} | \href{https://ai-rag-chatbot-ten.vercel.app/}{Study hub}]}{Built a multi-PDF RAG platform with OCR, streaming page-cited answers, summaries, quizzes, flashcards and progress tracking using React, FastAPI, LangChain, Pinecone and Groq.}
+
+\newpage
+\section{Selected Projects (continued)}
+\project{FOCUS -- Fetal Ultrasound Segmentation}{[\href{https://github.com/aman13155/focus-ai}{GitHub} | \href{https://t4-t2uw.onrender.com/\#demo}{Demo}]}{Built an interactive app with cardiac and thorax masks and overlays using PyTorch, DeepLabV3, ResNet50 and FastAPI; companion research compares U-Net, Attention U-Net and FCN for cardiothoracic ratio estimation.}
+\project{BioSeq Lab v2}{[\href{https://github.com/aman13155/BioSeq-Lab-v2}{GitHub} | \href{https://t2-s0kd.onrender.com/\#analyzer}{Demo}]}{Developed a DNA, RNA and protein analysis application with quality control, ORF detection, BLAST, database lookups, sequence calculations and 3D protein visualization using FastAPI, Biopython and Three.js.}
+\project{Energy-Efficient Wireless Sensor Networks}{[\href{https://github.com/aman13155/Energy-Efficient-Wireless-Sensor-Networks}{GitHub} | \href{https://aman13155.github.io/Energy-Efficient-Wireless-Sensor-Networks/}{Demo}]}{Repository documents a reproducible comparison of event-triggered reclustering and tabular Q-routing, a 50-seed factorial benchmark, 6,090 simulation runs, raw data and publication figures.}
+\project{PDF RAG Chatbot -- QLoRA}{[\href{https://github.com/aman13155/RAG-Chatbot-QLoRA}{GitHub}]}{Created a Kaggle notebook for 4-bit QLoRA fine-tuning, PDF ingestion, page-aware retrieval, grounded question answering, summaries and audio narration with Qwen2.5-3B, FAISS and Gradio.}
+\project{AI Tooth Segmentation}{[\href{https://github.com/aman13155/tooth-segmentation}{GitHub} | \href{https://tooth-segmentation.onrender.com/}{Demo}]}{Integrated a deep-learning dental image segmentation model into a cloud-hosted web interface using Python, Flask, LiteRT and OpenCV.}
+\project{ToxiScan -- AI Comment Shield}{[\href{https://github.com/aman13155/ToxiScan-AI-Comment-Shield}{GitHub} | \href{https://toxiscan-ai-comment-shield.onrender.com/}{Demo}]}{Developed a YouTube comment toxicity classifier with a Keras-trained model and lightweight NumPy inference in a Flask web app.}
+\textbf{Additional projects:} \href{https://github.com/aman13155/blockchain-secure-ml-system}{Secure ML Cloud Storage}; \href{https://github.com/aman13155/Gene-Annotation-and-Database-Validation}{Gene Annotation and Database Validation}; \href{https://github.com/aman13155/Handwriting-Recognition-using-CRNN}{Handwriting Recognition (CRNN)}.
+
+\section{Research and Preprints}
+\begin{itemize}
+\item Fetal Cardiothoracic Ratio from Ultrasound Segmentation. Co-authored preprint, Dec 2026. \href{https://doi.org/10.21203/rs.3.rs-12031738/v1}{DOI: 10.21203/rs.3.rs-12031738/v1}.
+\item Exploring Representation-Aware Model Selection for Out-of-Distribution Gene Perturbation Prediction. Preprint, Nov 2026. \href{https://doi.org/10.21203/rs.3.rs-11768707/v1}{DOI: 10.21203/rs.3.rs-11768707/v1}.
+\item AIO-ER: An Adaptive Intelligent Optimization Framework for Energy-efficient Routing in Wireless Sensor Networks. Preprint, 2026. \href{https://doi.org/10.2139/ssrn.7703498}{DOI: 10.2139/ssrn.7703498}.
+\end{itemize}
+
+\section{Certifications}
+\begin{itemize}
+\item \href{https://www.coursera.org/account/accomplishments/professional-cert/LVMPPAFWZXGY}{IBM AI Developer Professional Certificate} -- IBM / Coursera, Aug 2025.
+\item \href{https://www.coursera.org/account/accomplishments/specialization/H9QKZ97Y6OJ3}{Google Cybersecurity Professional Certificate} -- Google / Coursera, Aug 2025.
+\item \href{https://www.coursera.org/account/accomplishments/records/2XOS1JJOUP39}{Introduction to Internet of Things} -- Coursera.
+\item \href{https://www.coursera.org/account/accomplishments/records/QRSEL5P7DX3M}{Programming for Everybody (Python)} -- University of Michigan / Coursera.
+\item \href{https://www.coursera.org/account/accomplishments/verify/JQ6S71GLQQ45}{Building Generative AI-Powered Applications with Python} -- Coursera.
+\item \href{https://drive.google.com/file/d/1bfaE-GV7URZ2HZzqtMg-gKZdcXfcxAv-/view}{Advanced Diploma in Information Technology} -- RCSS, Government of Karnataka.
+\item \href{https://edu.skillcourse.in/view-certificate/SC-Q3CYWYPXZI}{Power BI Micro Course} -- SkillCourse.
+\item \href{https://www.deeplearning.ai/accomplishments/7c98a761-8d3e-42ea-b124-5bb20e70e1cd}{DeepLearning.AI Accomplishment} -- DeepLearning.AI.
+\end{itemize}
+\end{document}

@@ -1,0 +1,104 @@
+/* Localized, layered 3D brand medallions. The parent card/link keeps its own
+   existing motion and hit area; only the logo assembly follows the pointer. */
+:root {
+  --logo-light:255,255,255;
+  --logo-glow:130,99,236;
+  --logo-edge-glow:38,179,168;
+  --logo-metal-ink:#443285;
+  --logo-plate:linear-gradient(150deg,#fff 8%,#f8f6ff 56%,#ded9f8 100%);
+  --logo-border:rgba(111,85,187,.35);
+  --logo-edge:rgba(101,77,175,.25);
+  --logo-shadow:rgba(61,54,117,.18);
+  --logo-social-surface:linear-gradient(140deg,#ffffffd9,#eeeafabf);
+  --logo-social-border:rgba(111,85,187,.22);
+}
+:root[data-theme="dark"] {
+  --logo-light:255,224,159;
+  --logo-glow:255,179,71;
+  --logo-edge-glow:222,54,48;
+  --logo-metal-ink:#6c2b16;
+  --logo-plate:linear-gradient(150deg,#fff8e7 0%,#f9e7bc 58%,#d9ad60 100%);
+  --logo-border:rgba(255,203,111,.65);
+  --logo-edge:rgba(141,77,25,.9);
+  --logo-shadow:rgba(0,0,0,.55);
+  --logo-social-surface:linear-gradient(145deg,#38151aab,#190c0ddb);
+  --logo-social-border:rgba(235,169,96,.27);
+}
+.logo-object {
+  --logo-size:24px; --logo-rx:0deg; --logo-ry:0deg;
+  --logo-mx:0px; --logo-my:0px; --logo-px:50%; --logo-py:50%;
+  position:relative;
+  display:inline-grid;place-items:center;
+  width:var(--logo-size);height:var(--logo-size);flex:0 0 var(--logo-size);
+  border:1px solid var(--logo-border);border-radius:calc(var(--logo-size)*.29);
+  background:var(--logo-plate);color:var(--logo-metal-ink);
+  box-shadow:0 2px 0 var(--logo-edge),0 4px 8px var(--logo-shadow),inset 0 1px 1px rgba(var(--logo-light),.8);
+  transform-style:preserve-3d;
+  transform:perspective(290px) translate3d(0,0,0) rotateX(0) rotateY(0);
+  transition:transform .48s cubic-bezier(.2,.85,.25,1.25),box-shadow .38s,border-color .3s;
+  pointer-events:none;
+  vertical-align:middle;
+}
+.logo-object::before,.logo-object::after{
+  content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;
+}
+.logo-object::before{
+  transform:translateZ(2px);
+  background:radial-gradient(ellipse at var(--logo-px) var(--logo-py),rgba(var(--logo-light),.88),transparent 69%),
+    linear-gradient(135deg,rgba(var(--logo-glow),.35),transparent 65%);
+  opacity:.15;transition:opacity .3s;
+}
+.logo-object::after {
+  inset:-3px;transform:translateZ(-2px);border:1px solid rgba(var(--logo-glow),.65);
+  background:conic-gradient(from 140deg,transparent,rgba(var(--logo-edge-glow),.25),transparent 49%,rgba(var(--logo-glow),.35),transparent);
+  opacity:0;transition:opacity .28s,transform .38s;
+}
+.logo-object > .link-logo,
+.socials .logo-object > .link-logo,.foot .links .logo-object > .link-logo,
+.project-platform .logo-object > .link-logo,.project-btn .logo-object > .link-logo,
+.project-tech-item .logo-object > .link-logo {
+  width:68%;height:68%;max-width:none;max-height:none;position:relative;z-index:1;
+  object-fit:contain;transform:translateZ(4px);transition:transform .42s cubic-bezier(.2,.8,.2,1.18),filter .28s;
+}
+:root[data-theme="dark"] .logo-object > :is(.link-logo--github,.link-logo--vercel,.link-logo--render,.link-logo--threejs){filter:none}
+.logo-object > .link-logo--linkedin{border-radius:2px}
+.socials .logo-object,.foot .links .logo-object{--logo-size:29px}
+.project-btn .logo-object{--logo-size:25px}
+.project-platform .logo-object{--logo-size:23px}
+.project-tech-item .logo-object{--logo-size:21px}
+.nav-resume .logo-object{--logo-size:22px}
+:is(.socials,.foot .links) .logo-link{
+  position:relative;gap:7px;border:1px solid var(--logo-social-border);border-radius:10px;
+  background:var(--logo-social-surface);padding:5px 9px 6px 6px;
+  text-decoration:none;transition:border-color .24s,box-shadow .26s,background .24s,color .24s;
+}
+:root #intro .socials{column-gap:9px;row-gap:10px}
+.foot .links{gap:9px}
+:is(.socials,.foot .links) .logo-link:is(:hover,:focus-visible){border-color:rgba(var(--logo-glow),.7);box-shadow:0 5px 18px rgba(var(--logo-glow),.18)}
+.project-meta .project-platform{gap:6px}
+.project-tech-logos{gap:6px 8px}
+.project-tech-item{gap:5px}
+.project-tech-item:not(:last-child)::after{margin-left:1px}
+.logo-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.logo-link,.project-platform,.project-tech-item):hover > .logo-object,
+  .logo-link:focus-visible > .logo-object{
+    transform:perspective(290px) translate3d(var(--logo-mx),var(--logo-my),0) rotateX(var(--logo-rx)) rotateY(var(--logo-ry)) scale(1.17);
+    border-color:rgba(var(--logo-glow),.9);
+    box-shadow:0 3px 0 var(--logo-edge),0 8px 16px var(--logo-shadow),0 0 13px rgba(var(--logo-glow),.56),0 0 24px rgba(var(--logo-edge-glow),.20),inset 0 1px 2px rgba(var(--logo-light),.9);
+  }
+  :is(.logo-link,.project-platform,.project-tech-item):hover > .logo-object::before,.logo-link:focus-visible > .logo-object::before{opacity:.8}
+  :is(.logo-link,.project-platform,.project-tech-item):hover > .logo-object::after,.logo-link:focus-visible > .logo-object::after{opacity:1;transform:translateZ(-3px) scale(1.06)}
+  :is(.logo-link,.project-platform,.project-tech-item):hover > .logo-object > .link-logo,.logo-link:focus-visible > .logo-object > .link-logo{transform:translateZ(12px) scale(1.06)}
+  .logo-object.logo-tracking{transition:transform .085s linear,box-shadow .32s,border-color .25s;will-change:transform}
+}
+@media(max-width:600px){
+  .socials .logo-object,.foot .links .logo-object{--logo-size:25px}
+  :is(.socials,.foot .links) .logo-link{padding:5px 7px 5px 5px;gap:6px}
+  .project-btn .logo-object{--logo-size:22px}
+  .project-platform .logo-object{--logo-size:21px}
+  .project-tech-item .logo-object{--logo-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  .logo-object,.logo-object::before,.logo-object::after,.logo-object>.link-logo{transition:none!important;transform:none!important}
+}

@@ -1,0 +1,111 @@
+/* Portrait command chamber. Dark photographic environment is independent of
+   the active page theme, so the portrait and simulated metal remain natural. */
+:root #intro.hero{
+ gap:clamp(30px,5vw,78px);padding-block:45px 48px;align-items:center;
+}
+:root #intro .portrait-area.command-chamber{
+ position:relative;height:clamp(500px,46vw,630px);width:100%;max-width:610px;
+ margin:auto;overflow:visible;isolation:isolate;--chamber-bottom:74px;
+ border:0!important;border-radius:0!important;background:none!important;
+ box-shadow:none!important;
+}
+:root #intro .command-chamber::before{display:none!important}
+.command-chamber .chamber-backplate{
+ position:absolute;inset:0 0 var(--chamber-bottom);z-index:0;overflow:hidden;
+ clip-path:polygon(0 7%,7% 0,83% 0,100% 15%,100% 92%,93% 100%,7% 100%,0 93%);
+ background:
+  linear-gradient(0deg,#090b11 0%,#090b11b0 12%,#090b1130 39%,#08091123 69%,#070910b5),
+  radial-gradient(ellipse at 46% 37%,#651b26 0%,#160d15 55%,#03060a 100%);
+ box-shadow:inset 0 0 75px #07090b;
+}
+.command-chamber .chamber-backplate::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 0 12%,#c89e6520 12% 12.25%,transparent 12.25% 86%,#74eaff15 86% 86.3%,transparent 86.3%),repeating-linear-gradient(0deg,transparent 0 10px,#a9effa07 10px 11px);
+ mask-image:linear-gradient(90deg,#000 0%,transparent 36% 66%,#000);
+}
+.command-chamber .chamber-frame{
+ position:absolute;inset:0 0 var(--chamber-bottom);pointer-events:none;z-index:5;
+ clip-path:polygon(0 7%,7% 0,83% 0,100% 15%,100% 92%,93% 100%,7% 100%,0 93%);
+ background:linear-gradient(135deg,#eed096,#754327 19%,#311c1b 35%,#a97744 56%,#e3ba77 83%,#39252b);
+}
+.command-chamber .chamber-frame::before{
+ content:"";position:absolute;inset:2px;background:#100b11;
+ clip-path:polygon(0 7%,7% 0,83% 0,100% 15%,100% 92%,93% 100%,7% 100%,0 93%);
+}
+.command-chamber .chamber-frame{mask-image:linear-gradient(black,black);mask-composite:exclude}
+.command-chamber .chamber-frame::before{background:transparent}
+.command-chamber .chamber-frame{
+ background:none;
+ border:1px solid #ad815577;
+}
+.command-chamber .chamber-frame::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(90deg,#dcaa6b 0 9%,transparent 9% 79%,#c19962 79% 92%,transparent 92%) top/100% 2px no-repeat,linear-gradient(90deg,transparent 8%,#6de6f1 8% 22%,transparent 22% 83%,#ae7846 83% 93%,transparent 93%) bottom/100% 2px no-repeat,linear-gradient(#d7ad73 0 12%,transparent 12% 88%,#bc7c4e 88%) left/2px 100% no-repeat,linear-gradient(transparent 15%,#ecca96 15% 21%,transparent 21% 80%,#a97953 80% 91%,transparent 91%) right/2px 100% no-repeat;
+}
+.command-chamber .chamber-lights{
+ position:absolute;inset:7% 5% calc(var(--chamber-bottom) + 6%);z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse at 18% 45%,#39d5e716,transparent 28%),radial-gradient(ellipse at 79% 22%,#ffbb5929,transparent 30%);
+}
+.command-chamber .chamber-lights i{position:absolute;display:block;height:2px;width:10%;background:linear-gradient(90deg,transparent,#7ff4ff,transparent);box-shadow:0 0 12px #6df5ff80;opacity:.83}
+.command-chamber .chamber-lights i:nth-child(1){top:19%;left:1%;rotate:-90deg;transform-origin:left}
+.command-chamber .chamber-lights i:nth-child(2){right:1%;top:26%;rotate:90deg;transform-origin:right}
+.command-chamber .chamber-lights i:nth-child(3){bottom:4%;left:9%;width:14%;background:linear-gradient(90deg,transparent,#ffbd73,transparent);box-shadow:0 0 12px #ffbf6780}
+:root #intro .command-chamber :is(.portrait-disc,.portrait-grid,.fx-scene){display:none!important}
+:root #intro .command-chamber .hero-3d-canvas{
+ top:0;left:0;width:100%;height:calc(100% - var(--chamber-bottom));z-index:2;
+ filter:drop-shadow(0 0 7px #54eaff3a) drop-shadow(0 5px 10px #0008);
+}
+:root #intro .command-chamber .photo{
+ inset:0 3% var(--chamber-bottom);z-index:3;align-items:flex-end;
+ mask-image:linear-gradient(0deg,transparent 0%,#000 13%,#000 100%);
+ overflow:hidden;
+}
+:root #intro .command-chamber .photo img{
+ max-height:100%;width:100%;height:100%;object-fit:contain;object-position:center bottom;
+ filter:drop-shadow(-11px 4px 18px #0009) drop-shadow(5px 0 9px #f0aa4931);
+}
+:root #intro .command-chamber .portrait-console{
+ position:absolute;bottom:0;left:0;right:0;z-index:7;height:var(--chamber-bottom);
+ display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px clamp(12px,2vw,22px);
+ border:1px solid #9e794a80;border-top:1px solid #e0b575b0;border-radius:0 0 9px 9px;
+ background:linear-gradient(105deg,#1c1920,#1a0a10 46%,#261719);
+ box-shadow:0 16px 38px #0005,inset 0 1px 10px #b2803d14;
+}
+:root #intro .command-chamber .hero-reactor-launch{
+ position:static;left:auto;bottom:auto;display:flex;flex-direction:row;gap:8px;align-items:center;
+ width:auto;min-width:0;padding:0 9px 0 0;filter:none;flex-shrink:0;
+ border:1px solid #6db8c753;border-radius:8px;background:#0d25304a;transition:background .25s,box-shadow .25s;
+}
+:root #intro .command-chamber .hero-reactor-launch:hover{transform:none;background:#1b4e5a60;box-shadow:0 0 20px #58ebff36;filter:none}
+:root #intro .command-chamber .hero-reactor-launch canvas{width:47px;height:47px;flex-shrink:0;filter:none}
+:root #intro .command-chamber .hero-reactor-launch span{
+ font-size:13px;letter-spacing:.025em;padding:0;border:0;background:none;color:#b4f8ff;text-shadow:0 0 10px #53cfe740;white-space:nowrap;
+}
+:root #intro .command-chamber .portrait-name{
+ position:static;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:0;min-width:0;text-align:right;
+}
+:root #intro .command-chamber .portrait-name span{font-size:13px;color:#f0d9bd!important;font-weight:610;white-space:nowrap}
+:root #intro .command-chamber .portrait-name .portrait-degree{padding:0;border:0;color:#ba9a86!important;font-size:12px}
+:root[data-theme="light"] #intro .command-chamber{filter:drop-shadow(0 13px 25px #59332524)}
+:root[data-spectrum^="iron-armor"][data-theme="dark"] #intro.hero::before{
+ background:radial-gradient(ellipse at 20% 41%,#93212823,transparent 45%),radial-gradient(ellipse at 68% 58%,#b9771413,transparent 60%)!important;
+}
+@media(max-width:1050px){:root #intro .portrait-area.command-chamber{height:clamp(460px,52vw,570px);--chamber-bottom:68px}}
+@media(max-width:760px){
+ :root #intro.hero{padding-block:22px 40px;gap:26px}
+ :root #intro .portrait-area.command-chamber{height:clamp(355px,108vw,510px);max-width:480px;--chamber-bottom:65px}
+ :root #intro .command-chamber .portrait-console{padding:7px 11px}
+ :root #intro .command-chamber .hero-reactor-launch canvas{width:40px;height:40px}
+ :root #intro .command-chamber .hero-reactor-launch span{font-size:12px}
+ :root #intro .command-chamber .portrait-name span{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){:root #intro .command-chamber .hero-reactor-launch{transition:none}}
+/* The generated environment is a photographic-style set plate, not the portrait. */
+.command-chamber .chamber-backplate::before{
+ content:"";position:absolute;inset:-2%;z-index:-1;
+ background:linear-gradient(0deg,#090a11bb,transparent 19%,transparent 85%,#0a0b10aa),url("assets/hero-command-chamber.webp") center/cover no-repeat;
+ transform:translate3d(var(--chamber-parallax-x,0px),var(--chamber-parallax-y,0px),0) scale(1.025);
+}
+.command-chamber .chamber-backplate{isolation:isolate}
+.command-chamber .chamber-frame{mask-image:none;mask-composite:add}
+@media(prefers-reduced-motion:reduce){.command-chamber .chamber-backplate::before{transform:none}}

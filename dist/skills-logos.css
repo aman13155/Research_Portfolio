@@ -1,0 +1,146 @@
+/* Logo-first skill gallery. Brand art is not recolored or distorted:
+   neutral individual logo plates keep it readable in both themes. */
+#skills .skills{gap:20px}
+#skills .skills>div{min-width:0;padding:clamp(19px,2vw,27px)}
+#skills .skills h4{margin:0 0 17px;font-size:clamp(1.25rem,1.7vw,1.55rem)}
+#skills .skills ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:9px;margin:0;padding:0;list-style:none}
+#skills .skills .skill-tile{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:0;min-height:99px;padding:10px 6px 9px;gap:7px;
+  text-align:center;line-height:1.25;border:1px solid #d6dce5;border-radius:11px;
+  background:#f8fcfbed;color:var(--ink);isolation:isolate;
+  transition:background .25s,border-color .25s,transform .3s,box-shadow .3s;
+}
+#skills .skill-logo{
+  box-sizing:border-box;display:grid;place-items:center;width:45px;height:45px;flex-shrink:0;
+  padding:6px;border-radius:10px;background:#fff;
+  box-shadow:inset 0 0 0 1px #dce4e757;
+}
+#skills .skill-logo img{display:block;width:100%;height:100%;object-fit:contain;max-width:34px;max-height:34px}
+#skills .skill-concept .skill-logo{background:#eae5fb;box-shadow:none}
+#skills .skill-concept .skill-logo img{width:25px;height:25px;opacity:.8}
+#skills .skill-label{display:block;max-width:100%;font-size:.875rem;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+#skills .skill-tile:hover{
+  z-index:2;transform:perspective(600px) translateY(-3px) rotateX(4deg);
+  border-color:#8673d0;background:#fff;box-shadow:0 8px 18px #6251b31c;
+}
+#skills .skills .used{margin:19px 0 0;font-size:.9375rem;line-height:1.65}
+#skills .skill-logo-note{font-size:.8125rem;line-height:1.7;margin:19px 0 0;color:var(--muted)}
+#skills .skill-logo-note a{text-decoration:underline;text-underline-offset:3px}
+:root[data-theme="dark"] #skills .skills .skill-tile{color:#f5e9df;border-color:#794e3c;background:#25181deb}
+:root[data-theme="dark"] #skills .skill-concept .skill-logo{background:#fae4c6}
+:root[data-theme="dark"] #skills .skill-tile:hover{border-color:#f2b46a;background:#35201f;box-shadow:0 8px 21px #ee653a25}
+@media(min-width:1100px){
+  #skills .skills .skill-tile{min-height:105px}
+}
+@media(max-width:760px){
+  #skills .skills{gap:15px}
+  #skills .skills>div{padding:18px}
+  #skills .skills ul{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+  #skills .skills .skill-tile{min-height:96px;padding:9px 5px}
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+  #skills .skills .skill-tile:hover{transform:none}
+}
+
+/* Layered, pointer-reactive logo objects. The artwork itself retains its brand colors. */
+#skills {
+  --skill-surface:linear-gradient(155deg,#fff 0%,#f4f3ff 63%,#eaf8f5 100%);
+  --skill-edge:#c9c9e3;
+  --skill-highlight:#ffffff;
+  --skill-rgb:111,83,209;
+  --skill-secondary:40,182,173;
+  --skill-plate:linear-gradient(145deg,#fff,#eef0f9);
+  --skill-concept-plate:linear-gradient(145deg,#f8f4ff,#e1dbfa);
+  --skill-label:#272348;
+  --skill-elevation:rgba(67,52,128,.13);
+}
+:root[data-theme="dark"] #skills {
+  --skill-surface:linear-gradient(151deg,#382323 0%,#210f15 64%,#301b17 100%);
+  --skill-edge:#875944;
+  --skill-highlight:#ffbe6c;
+  --skill-rgb:255,173,70;
+  --skill-secondary:238,48,54;
+  --skill-plate:linear-gradient(145deg,#fffdf7,#e9e7e4);
+  --skill-concept-plate:linear-gradient(145deg,#fff0cf,#ecb97a);
+  --skill-label:#fff0df;
+  --skill-elevation:rgba(5,0,0,.42);
+}
+#skills .skills>div{overflow:visible}
+#skills .skills ul{gap:12px}
+#skills .skills .skill-tile,
+:root[data-theme="dark"] #skills .skills .skill-tile{
+  --sx:50%;--sy:50%;--rx:0deg;--ry:0deg;
+  position:relative;
+  min-height:120px;
+  padding:14px 6px 12px;
+  gap:10px;
+  border-radius:15px;
+  border:1px solid var(--skill-edge);
+  background:var(--skill-surface);
+  color:var(--skill-label);
+  box-shadow:0 4px 0 -1px var(--skill-edge),0 7px 16px var(--skill-elevation),inset 0 1px 0 rgba(255,255,255,.24);
+  isolation:auto;
+  transform-style:preserve-3d;
+  transform:perspective(650px);
+  transition:transform .42s cubic-bezier(.18,.8,.25,1),box-shadow .35s ease,border-color .3s ease;
+}
+#skills .skills .skill-tile::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse at var(--sx) var(--sy),rgba(var(--skill-rgb),.30),transparent 62%),
+      linear-gradient(135deg,rgba(var(--skill-secondary),.23),transparent 50%);
+  opacity:0;transition:opacity .32s ease;transform:translateZ(1px);
+}
+#skills .skills .skill-tile::after{
+  content:"";position:absolute;inset:5px;border-radius:11px;pointer-events:none;
+  border:1px solid rgba(var(--skill-rgb),.15);
+  background:linear-gradient(118deg,transparent 34%,rgba(255,255,255,.28) 48%,transparent 62%);
+  background-size:250% 100%;background-position:110% 0;
+  opacity:0;transform:translateZ(2px);
+}
+#skills .skills .skill-logo,
+:root[data-theme="dark"] #skills .skills .skill-logo{
+  position:relative;display:grid;place-items:center;width:58px;height:58px;padding:8px;
+  border-radius:16px;background:var(--skill-plate);
+  border:1px solid rgba(155,157,180,.36);
+  box-shadow:0 4px 0 #a9a9b84d,0 7px 13px #17153421,inset 0 1px 1px #fff;
+  transform:translateZ(10px);
+  transform-style:preserve-3d;
+  transition:transform .48s cubic-bezier(.17,.84,.26,1.23),box-shadow .3s ease;
+}
+#skills .skills .skill-concept .skill-logo,
+:root[data-theme="dark"] #skills .skills .skill-concept .skill-logo{background:var(--skill-concept-plate)}
+#skills .skills .skill-logo img{max-width:40px;max-height:40px;transform:translateZ(4px);transition:transform .4s cubic-bezier(.17,.84,.26,1.23),filter .3s;}
+#skills .skills .skill-concept .skill-logo img{max-width:29px;max-height:29px;width:29px;height:29px;opacity:.85}
+#skills .skills .skill-label{position:relative;transform:translateZ(8px);color:var(--skill-label);transition:transform .35s cubic-bezier(.18,.8,.25,1)}
+/* Only the active logo is animated; the rest stay still and readable. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #skills .skills .skill-tile.skill-hover,
+  :root[data-theme="dark"] #skills .skills .skill-tile.skill-hover{
+    z-index:5;transform:perspective(650px) translateY(-9px) rotateX(var(--rx)) rotateY(var(--ry)) scale(1.045);
+    border-color:rgba(var(--skill-rgb),.85);
+    box-shadow:0 5px 0 -1px rgba(var(--skill-rgb),.65),
+      0 14px 26px var(--skill-elevation),0 0 22px rgba(var(--skill-rgb),.26),inset 0 1px 0 var(--skill-highlight);
+    transition:transform .17s cubic-bezier(.22,.68,.3,1),box-shadow .25s ease,border-color .25s ease;
+  }
+  #skills .skill-hover::before{opacity:1!important}
+  #skills .skill-hover::after{animation:skill-light-sweep .85s ease-out both}
+  #skills .skills .skill-hover .skill-logo,
+  :root[data-theme="dark"] #skills .skills .skill-hover .skill-logo{
+    transform:translateZ(40px) translateY(-3px) rotateX(calc(var(--rx) * -.25)) rotateY(calc(var(--ry) * -.25)) scale(1.09);
+    box-shadow:0 5px 0 rgba(var(--skill-rgb),.24),0 12px 22px rgba(var(--skill-rgb),.27),0 0 18px rgba(var(--skill-secondary),.3),inset 0 1px 1px #fff;
+  }
+  #skills .skill-hover .skill-logo img{transform:translateZ(8px) scale(1.1);filter:drop-shadow(0 4px 3px #0002)}
+  #skills .skill-hover .skill-label{transform:translateZ(18px)}
+}
+@keyframes skill-light-sweep{0%{opacity:0;background-position:110% 0}22%{opacity:.9}100%{opacity:.35;background-position:-110% 0}}
+@media(max-width:760px){
+  #skills .skills ul{gap:9px}
+  #skills .skills .skill-tile{min-height:110px;padding:11px 5px 10px}
+  #skills .skills .skill-logo,:root[data-theme="dark"] #skills .skills .skill-logo{width:51px;height:51px;padding:7px;border-radius:13px}
+  #skills .skills .skill-logo img{max-width:36px;max-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  #skills .skill-tile,#skills .skill-logo,#skills .skill-logo img,#skills .skill-label{transition:none!important;transform:none!important}
+  #skills .skill-tile::after{animation:none!important}
+}

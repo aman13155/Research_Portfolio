@@ -1,0 +1,124 @@
+/* Deliberate, lightweight motion. No loading overlay and no artificial wait. */
+:root{
+  --motion-ease:cubic-bezier(.2,.75,.22,1);
+  --motion-slow:950ms;
+  --motion-hover:440ms;
+}
+@keyframes arrival{
+  from{opacity:0;transform:translate3d(0,24px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes portrait-arrival{
+  from{opacity:0;transform:translate3d(26px,14px,0) scale(.96)}
+  to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes scroll-arrival{
+  from{opacity:.15;transform:translate3d(0,24px,0)}
+  to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes panel-arrival{
+  from{opacity:0;transform:translateY(14px) scale(.975)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes orbit-glow{
+  0%,100%{opacity:.36;transform:scale(.97)}
+  50%{opacity:.8;transform:scale(1.025)}
+}
+@keyframes nav-line{
+  from{transform:scaleX(0);opacity:.5}
+  to{transform:scaleX(1);opacity:1}
+}
+.motion-enabled.hero-motion .hero .hcopy>*{
+  animation:arrival 950ms var(--motion-ease) backwards;
+}
+.motion-enabled.hero-motion .hero .availability{animation-delay:35ms}
+.motion-enabled.hero-motion .hero .intro-name{animation-delay:95ms}
+.motion-enabled.hero-motion .hero .hcopy h1{animation-delay:155ms;animation-duration:1150ms}
+.motion-enabled.hero-motion .hero .hero-statement{animation-delay:225ms}
+.motion-enabled.hero-motion .hero .lead{animation-delay:280ms}
+.motion-enabled.hero-motion .hero .hero-actions{animation-delay:335ms}
+.motion-enabled.hero-motion .hero .socials{animation-delay:380ms}
+.motion-enabled.hero-motion .hero .portrait-area{
+  animation:portrait-arrival 1250ms var(--motion-ease) 90ms backwards;
+}
+.motion-enabled.hero-motion .hero .portrait-name{animation:arrival 900ms var(--motion-ease) 250ms backwards}
+.motion-enabled.resume-motion .resume-toolbar{animation:arrival 900ms var(--motion-ease) backwards}
+.motion-enabled.resume-motion .resume-jump{animation:arrival 900ms var(--motion-ease) 90ms backwards}
+.motion-enabled.resume-motion .resume-header{animation:arrival 1050ms var(--motion-ease) 150ms backwards}
+.motion-enabled.resume-motion .resume-summary{animation:arrival 900ms var(--motion-ease) 230ms backwards}
+.motion-enabled .motion-revealed{
+  animation:scroll-arrival var(--motion-slow) var(--motion-ease) var(--reveal-delay,0ms) backwards;
+}
+/* The content is never hidden by an unstarted JavaScript animation. Interactive focus stays visible. */
+.motion-enabled .motion-revealed:focus-within{animation:none}
+.motion-enabled .hcopy:focus-within>*,
+.motion-enabled .resume-toolbar:focus-within,
+.motion-enabled .resume-jump:focus-within,
+.motion-enabled .resume-header:focus-within{animation-delay:0ms;animation-duration:1ms}
+.motion-enabled .portrait-grid:after{
+  animation:orbit-glow 5s ease-in-out 1;
+  transform-origin:center;
+}
+.motion-enabled .portrait-area .photo img{
+  transform:translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0);
+  transition:transform 600ms var(--motion-ease);
+}
+.motion-enabled .portrait-area .portrait-grid{
+  transform:translate3d(var(--grid-x,0px),var(--grid-y,0px),0);
+  transition:transform 750ms var(--motion-ease);
+}
+.motion-enabled .scroll-progress{
+  width:100%;height:3px;position:absolute;left:0;bottom:0;z-index:2;
+  pointer-events:none;background:var(--accent);transform-origin:left center;
+  transform:scaleX(var(--read-progress,0));
+  transition:transform 170ms linear;
+}
+.motion-enabled .bar nav a.active:after{animation:nav-line 400ms var(--motion-ease)}
+.motion-enabled .bar,.motion-enabled body,.motion-enabled .resume-document,
+.motion-enabled .project-card-body,.motion-enabled .card,.motion-enabled .stats>div,
+.motion-enabled .skills>div,.motion-enabled .tl>div,.motion-enabled .cf,
+.motion-enabled .resume-sidecol,.motion-enabled .repo-controls,.motion-enabled .certs li{
+  transition:background-color 420ms ease,color 280ms ease,border-color 380ms ease,box-shadow 460ms var(--motion-ease),transform var(--motion-hover) var(--motion-ease);
+}
+.motion-enabled .primary,.motion-enabled .secondary,.motion-enabled .nav-resume,
+.motion-enabled .project-btn,.motion-enabled .theme,.motion-enabled .menu{
+  transition:transform 400ms var(--motion-ease),box-shadow 400ms var(--motion-ease),color 300ms ease,background-color 300ms ease,border-color 300ms ease;
+}
+.motion-enabled .project-cover{
+  transform-origin:center;transition:transform 750ms var(--motion-ease),filter 600ms var(--motion-ease);
+}
+.motion-enabled .project-card-body{position:relative;z-index:1;background:var(--panel)}
+.motion-enabled .rc.project-card{
+  transition:transform 500ms var(--motion-ease),box-shadow 500ms var(--motion-ease),border-color 360ms ease;
+}
+@media(hover:hover) and (pointer:fine){
+  .motion-enabled .rc.project-card:hover{transform:translateY(-6px)}
+  .motion-enabled .rc.project-card:hover .project-cover{transform:scale(1.045);filter:saturate(1.08)}
+  .motion-enabled .primary:hover,.motion-enabled .secondary:hover,.motion-enabled .nav-resume:hover{transform:translateY(-3px)}
+  .motion-enabled .stats>div:hover,.motion-enabled .skills>div:hover,.motion-enabled .certs li:hover{
+    transform:translateY(-3px);border-color:var(--accent-border)!important;
+    box-shadow:var(--lift);
+  }
+}
+.motion-enabled .cs details[open]>.csb,
+.motion-enabled .repo-directory[open]>.repo-directory-grid,
+.motion-enabled .resume-more[open]>.resume-more-grid{animation:arrival 650ms var(--motion-ease)}
+.motion-enabled .assistant:not([hidden]){animation:panel-arrival 480ms var(--motion-ease)}
+.motion-enabled .chat-log p:last-child{animation:panel-arrival 380ms var(--motion-ease)}
+/* Faster movement on smaller displays and no perpetual animation on touch devices. */
+@media(max-width:760px){
+  :root{--motion-slow:760ms;--motion-hover:330ms}
+  .motion-enabled.hero-motion .hero .hcopy>*{animation-duration:760ms}
+  .motion-enabled.hero-motion .hero .hcopy h1{animation-duration:950ms}
+  .motion-enabled.hero-motion .hero .portrait-area{animation-duration:950ms}
+  .motion-enabled .portrait-grid:after{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .scroll-progress{display:none!important}
+  .portrait-area .portrait-grid,.portrait-area .photo img{transform:none!important}
+}
+@media print{
+  *,*::before,*::after{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+  .scroll-progress{display:none!important}
+}

@@ -1,0 +1,125 @@
+/* Mobile-first refinements after measuring both themes at six viewport widths.
+   Desktop styles, theme palette, and motion are unchanged. */
+@media screen and (max-width:820px) {
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  :root[data-spectrum][data-theme] {--mobile-gutter:clamp(12px,4vw,22px)}
+  .wrap {width:calc(100% - 2 * var(--mobile-gutter))}
+  :root[data-spectrum][data-theme] #intro.hero-noir.hero::before {inset-inline:calc(-1 * var(--mobile-gutter))!important}
+  :root[data-spectrum][data-theme] .content>section {padding-block:clamp(32px,5.7vw,46px)}
+  :root[data-spectrum][data-theme] :is(.content>section,.foot,.project-gallery,.skills,.pubs,.tl,.about-layout,.repo-overview,.cert-grid,.journey-step) {min-width:0}
+  :root[data-spectrum][data-theme] :is(.content p,.content li,.foot-intro p,.about-copy p,.project-card .project-description,.csb p,.csb li,.tl li,.journey-description) {
+    font-size:1rem;line-height:1.65;overflow-wrap:anywhere;
+  }
+  :root[data-spectrum][data-theme] :is(.project-tech-logos,.project-platform,.project-meta,.project-extra-link,.demo-note,.meta,.cert-date,.cert-issuer,.skill-logo-note) {font-size:.8125rem;line-height:1.5}
+  :root[data-spectrum][data-theme] :is(.project-tech-item,.project-platform,.project-btn,.project-extra-link,.cert-link,.doi,.repo-directory-grid a,.cf label) {min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+  :root[data-spectrum][data-theme] :is(.project-card h3,.card h4,.cert-body h3,.journey-card h3) {overflow-wrap:anywhere;text-wrap:pretty}
+  :root[data-spectrum][data-theme] .gallery-heading .hint2 {line-height:1.6}
+  :root[data-spectrum][data-theme] .gallery-heading .secondary {min-height:44px}
+  :root[data-spectrum][data-theme] #skills .skills {gap:14px}
+  :root[data-spectrum][data-theme] #skills .skills>div {padding:clamp(13px,3.6vw,18px)}
+  :root[data-spectrum][data-theme] #skills .skills h4 {font-size:clamp(1.2rem,3.2vw,1.4rem);margin-bottom:13px;line-height:1.3}
+  :root[data-spectrum][data-theme] #skills .skills ul {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,99px),1fr));gap:8px;
+  }
+  :root[data-spectrum][data-theme] #skills .skills .skill-tile {
+    min-height:88px;padding:10px 6px;gap:7px;min-width:0;
+    box-shadow:0 2px 0 -1px var(--skill-edge),0 3px 9px var(--skill-elevation);
+  }
+  :root[data-spectrum][data-theme] #skills .skills .skill-logo {
+    width:42px;height:42px;padding:6px;border-radius:10px;
+  }
+  :root[data-spectrum][data-theme] #skills .skills .skill-logo img {max-width:31px;max-height:31px}
+  :root[data-spectrum][data-theme] #skills .skills .skill-label {font-size:.875rem;line-height:1.35;overflow-wrap:anywhere;text-wrap:pretty;max-width:100%}
+  :root[data-spectrum][data-theme] #skills .skills .used {margin-top:14px;font-size:.9375rem;line-height:1.65}
+  :root[data-spectrum][data-theme] #certs .cert-grid {gap:12px}
+  :root[data-spectrum][data-theme] #certs .cert-card {min-height:0;gap:12px;padding:clamp(12px,3.5vw,16px)}
+  :root[data-spectrum][data-theme] #certs .cert-logo {width:48px;height:48px;flex:0 0 48px;border-radius:11px}
+  :root[data-spectrum][data-theme] #certs .cert-body {gap:5px}
+  :root[data-spectrum][data-theme] #certs .cert-body h3 {font-size:1.0625rem;line-height:1.35;text-wrap:pretty}
+  :root[data-spectrum][data-theme] #certs .cert-link {min-height:44px;margin-top:4px;padding:8px 10px}
+  :root[data-spectrum][data-theme] #certs .cert-more summary {min-height:48px}
+  :root[data-spectrum][data-theme] #certs .cert-more summary small {font-size:.8125rem}
+  :root[data-spectrum][data-theme] #certs .cert-heading {margin-bottom:18px}
+  :root[data-spectrum][data-theme] .cf :is(input,textarea) {font-size:1rem;line-height:1.5;max-width:100%}
+  :root[data-spectrum][data-theme] .cf .primary {min-height:48px}
+  :root[data-spectrum][data-theme] .repo-overview-actions>a {min-height:44px}
+  :root[data-spectrum][data-theme] .project-actions .project-btn {min-height:46px}
+}
+@media screen and (max-width:760px) {
+  :root[data-spectrum][data-theme] {
+    --type-display:clamp(2.75rem,10.4vw,4rem);
+    --type-section:clamp(1.95rem,7.4vw,2.8rem);
+    --type-card:clamp(1.17rem,5.1vw,1.4rem);
+  }
+  :root[data-spectrum][data-theme] #intro.hero-noir.hero {width:calc(100% - 2 * var(--mobile-gutter));padding-block:20px 23px;gap:18px}
+  :root[data-spectrum][data-theme] #intro.hero-noir .intro-name {font-size:.8125rem;letter-spacing:.08em;margin-bottom:11px;line-height:1.5}
+  :root[data-spectrum][data-theme] #intro.hero-noir .availability {font-size:.8125rem;line-height:1.45;margin-bottom:16px}
+  :root[data-spectrum][data-theme] #intro.hero-noir h1 {margin-bottom:14px}
+  :root[data-spectrum][data-theme] #intro.hero-noir .hero-statement {
+    font-size:clamp(1.6rem,6.3vw,2.15rem);line-height:1.2;letter-spacing:-.025em;margin:0 0 14px;
+  }
+  :root[data-spectrum][data-theme] #intro.hero-noir .lead {font-size:1rem;line-height:1.65;margin:0;max-width:54ch}
+  :root[data-spectrum][data-theme] #intro.hero-noir .hero-actions {margin-top:18px;gap:9px;align-items:stretch}
+  :root[data-spectrum][data-theme] #intro.hero-noir .hero-actions a {font-size:.875rem;padding:11px 10px;min-height:48px}
+  :root[data-spectrum][data-theme] #intro.hero-noir .socials {margin-top:12px;gap:8px}
+  :root[data-spectrum][data-theme] #intro.hero-noir .socials a {font-size:.875rem;gap:6px;padding:6px;min-height:44px}
+  :root[data-spectrum][data-theme] #intro.hero-noir .command-chamber .portrait-name span {font-size:.8125rem;line-height:1.4}
+  :root[data-spectrum][data-theme] .bar .in {width:calc(100% - 2 * var(--mobile-gutter));gap:6px}
+  :root[data-spectrum][data-theme] .bar .brand {gap:7px;min-width:0}
+  :root[data-spectrum][data-theme] .bar .navactions {gap:6px;flex:0 0 auto}
+  :root[data-spectrum][data-theme] .bar .nav-resume {font-size:.8125rem;padding-inline:9px;white-space:nowrap}
+  :root[data-spectrum][data-theme] .bar .menu {font-size:.875rem;min-height:44px;padding-inline:10px}
+  :root[data-spectrum][data-theme] .bar .theme.theme-trigger {min-width:44px;min-height:44px}
+  :root[data-spectrum][data-theme] .bar nav.open {gap:8px;padding:10px}
+  :root[data-spectrum][data-theme] .bar nav.open a {font-size:.875rem;line-height:1.4;min-height:44px}
+  :root[data-spectrum][data-theme] .impact {margin-bottom:18px}
+  :root[data-spectrum][data-theme] .impact-label {font-size:.8125rem;padding:10px 12px;gap:8px;flex-wrap:wrap}
+  :root[data-spectrum][data-theme] .impact .stats {gap:8px}
+  :root[data-spectrum][data-theme] .impact .stats>div {min-height:88px;padding:12px}
+  :root[data-spectrum][data-theme] .impact .stats b {font-size:clamp(1.9rem,8.5vw,2.6rem)}
+  :root[data-spectrum][data-theme] .impact .stats span {font-size:.875rem;line-height:1.4}
+  :root[data-spectrum][data-theme] .specialties.expertise-strip {padding-block:8px 12px}
+  :root[data-spectrum][data-theme] .specialties .expertise-card {min-height:76px;padding:9px;gap:6px}
+  :root[data-spectrum][data-theme] .specialties .expertise-card .expertise-name {font-size:.875rem;line-height:1.35}
+  :root[data-spectrum][data-theme] .gallery-heading {gap:12px;margin-bottom:16px}
+  :root[data-spectrum][data-theme] .project-gallery {gap:14px}
+  :root[data-spectrum][data-theme] .project-card-body {padding:clamp(14px,4vw,19px)}
+  :root[data-spectrum][data-theme] .project-meta {gap:7px;margin-bottom:10px}
+  :root[data-spectrum][data-theme] .project-card .project-description {margin-bottom:14px;font-size:1rem;line-height:1.65}
+  :root[data-spectrum][data-theme] .project-actions {display:flex;gap:8px;flex-wrap:wrap}
+  :root[data-spectrum][data-theme] .project-actions .project-btn {flex:1 1 116px;padding:10px 8px;min-height:46px}
+  :root[data-spectrum][data-theme] .pubs .card {padding-block:16px;gap:8px}
+  :root[data-spectrum][data-theme] .cs summary {font-size:1.0625rem;padding:14px;line-height:1.45}
+  :root[data-spectrum][data-theme] .csb {padding:0 14px 16px}
+  :root[data-spectrum][data-theme] .csm {gap:8px}
+  :root[data-spectrum][data-theme] .csm div {padding:13px}
+  :root[data-spectrum][data-theme] .csm b {font-size:1.65rem}
+  :root[data-spectrum][data-theme] .tl>div {padding:15px}
+  :root[data-spectrum][data-theme] .tl b {font-size:1.15rem;line-height:1.35}
+  :root[data-spectrum][data-theme] .tl span {font-size:.875rem;line-height:1.45}
+  :root[data-spectrum][data-theme] #journey .journey-step {grid-template-columns:24px minmax(0,1fr);column-gap:9px}
+  :root[data-spectrum][data-theme] #journey .journey-timeline::before,
+  :root[data-spectrum][data-theme] #journey .journey-timeline::after {left:12px}
+  :root[data-spectrum][data-theme] #journey .journey-step:nth-child(n) .journey-card {padding:14px 12px}
+  :root[data-spectrum][data-theme] #journey .journey-kind {font-size:.8125rem;letter-spacing:.035em}
+  :root[data-spectrum][data-theme] #journey .journey-description {font-size:1rem;line-height:1.6}
+  :root[data-spectrum][data-theme] .foot {padding-block:30px 22px;gap:12px}
+  :root[data-spectrum][data-theme] .foot-intro h3 {font-size:clamp(1.75rem,7.8vw,2.45rem);line-height:1.2}
+  :root[data-spectrum][data-theme] .foot .links a {font-size:.875rem;min-height:44px}
+}
+@media screen and (min-width:420px) and (max-width:760px) {
+  :root[data-spectrum][data-theme] #intro.hero-noir .hero-actions {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:389px) {
+  :root[data-spectrum][data-theme] .bar .brand .mark {width:32px;height:32px}
+  :root[data-spectrum][data-theme] .bar .brand {font-size:.75rem}
+  :root[data-spectrum][data-theme] .bar .nav-resume {padding-inline:7px}
+  :root[data-spectrum][data-theme] .bar .menu {padding-inline:8px}
+  :root[data-spectrum][data-theme] .bar .in {gap:5px}
+  :root[data-spectrum][data-theme] #skills .skills ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root[data-spectrum][data-theme] #skills .skills .skill-tile[title^="Retrieval-Augmented Generation"] {grid-column:1/-1;flex-direction:row;justify-content:flex-start;padding:12px;min-height:68px;text-align:left}
+  :root[data-spectrum][data-theme] .specialties.expertise-strip .expertise-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  :root[data-spectrum][data-theme] .specialties .expertise-card:last-child {grid-column:1/-1;width:calc(50% - 4px);justify-self:center}
+  :root[data-spectrum][data-theme] #certs .cert-logo {width:41px;height:41px;flex-basis:41px;padding:4px}
+  :root[data-spectrum][data-theme] #certs .cert-card {gap:9px}
+}

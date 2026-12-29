@@ -1,0 +1,100 @@
+/* Depth choreography and magnetic gallery — scroll and hover share a single transform. */
+@keyframes portfolio-depth-arrival {
+  0% { opacity:.76; transform:perspective(1400px) translate3d(0,38px,-48px) rotateX(9deg) scale(.975); }
+  66% { opacity:1; transform:perspective(1400px) translate3d(0,-2px,0) rotateX(-.7deg) scale(1); }
+  100% { opacity:1; transform:perspective(1400px) translate3d(0,0,0) rotateX(0) scale(1); }
+}
+@keyframes portfolio-depth-side {
+  from { opacity:.78; transform:perspective(1250px) translate3d(var(--depth-side,0px),26px,-35px) rotateY(var(--depth-yaw,0deg)) rotateX(5deg) scale(.98); }
+  to { opacity:1; transform:perspective(1250px) translate3d(0,0,0) rotateY(0) rotateX(0) scale(1); }
+}
+.motion-enabled.gallery-fx-enabled .motion-revealed:not(.project-card) {
+  animation-name:portfolio-depth-arrival;
+  animation-duration:900ms;
+}
+.motion-enabled.gallery-fx-enabled .motion-revealed:is(.stats>div,.pubs .card,.tl>div,.skills>div,.certs li,.jt li) {
+  --depth-side:-14px;--depth-yaw:5deg;
+  animation-name:portfolio-depth-side;
+}
+.motion-enabled.gallery-fx-enabled .motion-revealed:is(.stats>div,.pubs .card,.tl>div,.skills>div,.certs li,.jt li):nth-child(even) {
+  --depth-side:14px;--depth-yaw:-5deg;
+}
+.motion-enabled.gallery-fx-enabled .motion-revealed:focus-within { animation:none; }
+
+/* Keep the article itself as the grid cell. Geometry is measured from its layout box,
+   not its transformed visual bounds, so the magnetic cursor can never chase itself. */
+.gallery-fx-enabled .rc.project-card,
+.gallery-fx-enabled .rc.project-card:hover {
+  position:relative;isolation:isolate;
+  transform-origin:50% 50%;
+  transform:perspective(1350px)
+    translate3d(calc(var(--scroll-x,0px) + var(--mag-x,0px)),calc(var(--scroll-y,0px) + var(--mag-y,0px)),calc(var(--scroll-z,0px) + var(--mag-z,0px)))
+    rotateX(calc(var(--scroll-rx,0deg) + var(--mag-rx,0deg)))
+    rotateY(calc(var(--scroll-ry,0deg) + var(--mag-ry,0deg)))
+    scale(var(--scroll-scale,1));
+  opacity:var(--scroll-opacity,1);
+  animation:none;
+  transition:box-shadow 350ms cubic-bezier(.2,.75,.22,1),border-color 240ms ease;
+}
+.gallery-fx-enabled .rc.project-card:not(.is-magnetic):hover {
+  border-color:var(--line);box-shadow:0 1px 2px #11111108;
+}
+.gallery-fx-enabled .rc.project-card.is-magnetic {
+  z-index:2;
+  border-color:var(--accent-border);
+  box-shadow:0 24px 58px rgba(57,44,140,.20),0 4px 16px rgba(59,51,130,.11),0 0 22px rgba(114,85,255,.12);
+}
+:root[data-theme="dark"].gallery-fx-enabled .rc.project-card.is-magnetic {
+  box-shadow:0 28px 60px rgba(0,0,0,.52),0 0 34px rgba(154,125,255,.23),0 0 10px rgba(99,218,255,.10);
+}
+.gallery-fx-enabled .rc.project-card .project-cover,
+.gallery-fx-enabled .rc.project-card:hover .project-cover {
+  transform:translate3d(var(--cover-x,0px),var(--cover-y,0px),0) scale(var(--cover-scale,1));
+  filter:saturate(var(--cover-saturation,1));
+  transition:none;
+  transform-origin:center;
+}
+.gallery-fx-enabled .rc.project-card::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(ellipse 220px 260px at var(--mag-hot-x,50%) var(--mag-hot-y,50%),rgba(115,90,255,.18),transparent 76%),
+    linear-gradient(var(--mag-sheen-angle,115deg),transparent 30%,rgba(255,255,255,.13) 48%,transparent 64%);
+  box-shadow:inset 0 0 0 1px rgba(115,90,255,.38),inset 0 0 17px rgba(115,90,255,.12);
+  opacity:var(--mag-glow,0);
+}
+:root[data-theme="dark"].gallery-fx-enabled .rc.project-card::after {
+  background:
+    radial-gradient(ellipse 240px 280px at var(--mag-hot-x,50%) var(--mag-hot-y,50%),rgba(164,139,255,.22),transparent 74%),
+    linear-gradient(var(--mag-sheen-angle,115deg),transparent 30%,rgba(220,235,255,.11) 48%,transparent 64%);
+  box-shadow:inset 0 0 0 1px rgba(190,170,255,.55),inset 0 0 22px rgba(127,99,255,.22);
+}
+.gallery-fx-enabled .rc.project-card:has(:focus-visible),
+.gallery-fx-enabled .rc.project-card:has(:focus-visible):hover {
+  transform:none;opacity:1;z-index:1;
+}
+.gallery-fx-enabled .rc.project-card:has(:focus-visible) .project-cover {transform:none;filter:none}
+.gallery-fx-enabled .rc.project-card:has(:focus-visible)::after { opacity:0; }
+@media(max-width:760px),(pointer:coarse),(hover:none) {
+  .gallery-fx-enabled .rc.project-card.is-magnetic { z-index:auto;box-shadow:none; }
+  .gallery-fx-enabled .rc.project-card::after { display:none; }
+  .motion-enabled.gallery-fx-enabled .motion-revealed:not(.project-card) {animation-duration:700ms}
+}
+@media(prefers-reduced-motion:reduce),print {
+  .gallery-fx-enabled .rc.project-card,.gallery-fx-enabled .rc.project-card:hover,
+  .gallery-fx-enabled .rc.project-card .project-cover,.gallery-fx-enabled .rc.project-card:hover .project-cover {
+    transform:none!important;opacity:1!important;filter:none!important;animation:none!important;
+  }
+  .gallery-fx-enabled .rc.project-card::after{display:none!important}
+}
+
+/* Anime.js writes a single progress value for the 3D section entrance. */
+.motion-enabled.gallery-fx-enabled .motion-revealed.anime-revealed{animation:none!important}
+.motion-enabled.gallery-fx-enabled .motion-revealed.anime-entering {
+  opacity:var(--anime-alpha,1);
+  transform:perspective(1400px) translate3d(var(--anime-slide,0px),var(--anime-lift,0px),var(--anime-depth,0px))
+    rotateX(var(--anime-tilt,0deg)) rotateY(var(--anime-yaw,0deg)) scale(var(--anime-scale,1));
+}
+.motion-enabled.gallery-fx-enabled .motion-revealed.anime-entering:focus-within{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce),print{
+  .motion-enabled.gallery-fx-enabled .motion-revealed.anime-entering{opacity:1!important;transform:none!important;}
+}

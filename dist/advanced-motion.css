@@ -1,0 +1,75 @@
+/* Progressive 3D enhancement: original projection, pointer lighting and a minimal cursor halo. */
+.fx-scene{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  pointer-events:none;z-index:0;opacity:.95;
+}
+.fx-enabled .portrait-area{isolation:isolate}
+.fx-enabled .portrait-area .photo{z-index:1}
+.fx-enabled .portrait-area .portrait-name{z-index:2}
+.fx-enabled .portrait-grid:after{opacity:.3;animation:none}
+.fx-enabled .portrait-area{
+  transform-origin:center center;
+  transition:transform 690ms cubic-bezier(.18,.76,.24,1),box-shadow 540ms ease;
+}
+.fx-enabled .portrait-area.fx-tilt.is-tilting{
+  transform:perspective(1450px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate3d(0,-4px,0);
+  box-shadow:0 25px 65px rgba(39,37,93,.23);
+  will-change:transform;
+}
+.fx-enabled .portrait-area .photo img{
+  transform:translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(var(--portrait-scale,1));
+  transition:transform 650ms cubic-bezier(.18,.76,.24,1);
+}
+.fx-enabled .portrait-area .portrait-grid{
+  transform:translate3d(var(--grid-x,0px),var(--grid-y,0px),0);
+}
+.fx-enabled .fx-tilt{position:relative;isolation:isolate;transform-origin:center center}
+.motion-enabled.fx-enabled .fx-tilt{
+  transition:transform 480ms cubic-bezier(.18,.76,.24,1),border-color 330ms ease,box-shadow 500ms cubic-bezier(.18,.76,.24,1),background-color 380ms ease;
+}
+.motion-enabled.fx-enabled .fx-tilt.is-tilting{
+  transform:perspective(1150px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate3d(0,-5px,0);
+  border-color:var(--accent-border);box-shadow:var(--lift);will-change:transform;
+  transition:transform 160ms ease-out,border-color 330ms ease,box-shadow 330ms ease,background-color 380ms ease;
+}
+.motion-enabled.fx-enabled .portrait-area.fx-tilt.is-tilting{
+  transform:perspective(1450px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translate3d(0,-4px,0);
+}
+.fx-enabled .fx-tilt:not(.portrait-area)::after{
+  position:absolute;inset:0;content:"";border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse 220px 190px at var(--hot-x,50%) var(--hot-y,50%),rgba(111,90,255,.15),transparent 75%);
+  opacity:0;transition:opacity 450ms ease;
+}
+:root[data-theme="dark"].fx-enabled .fx-tilt:not(.portrait-area)::after{
+  background:radial-gradient(ellipse 250px 195px at var(--hot-x,50%) var(--hot-y,50%),rgba(177,159,255,.16),transparent 75%);
+}
+.fx-enabled .fx-tilt.is-tilting:not(.portrait-area)::after{opacity:1}
+.motion-enabled.fx-enabled .rc.project-card.is-tilting .project-cover{
+  transform:translate3d(var(--image-x,0px),var(--image-y,0px),0) scale(1.055);
+  filter:saturate(1.09);transition:transform 270ms ease-out,filter 400ms ease;
+}
+/* The native cursor remains available. This canvas exists above the page but cannot intercept input. */
+.fx-cursor{
+  position:fixed;inset:0;width:100vw;height:100vh;
+  pointer-events:none;z-index:50;display:block;opacity:1;
+}
+.fx-enabled .hero .hcopy{position:relative;isolation:isolate}
+.fx-enabled .hero .hcopy:before{
+  content:"";position:absolute;z-index:-1;inset:-24px -16px;
+  background:radial-gradient(ellipse 260px 260px at var(--hero-x,55%) var(--hero-y,42%),rgba(108,92,255,.07),transparent 72%);
+  pointer-events:none;opacity:0;transition:opacity 600ms ease;
+}
+.fx-enabled .hero .hcopy.is-lit:before{opacity:1}
+:root[data-theme="dark"].fx-enabled .hero .hcopy:before{background:radial-gradient(ellipse 300px 300px at var(--hero-x,55%) var(--hero-y,42%),rgba(108,92,255,.12),transparent 72%)}
+@media (max-width:760px), (hover:none), (pointer:coarse){
+  .fx-cursor{display:none!important}
+  .fx-enabled .fx-tilt.is-tilting{transform:none!important;will-change:auto}
+  .fx-enabled .project-card.is-tilting .project-cover{transform:none!important;filter:none}
+  .fx-scene{opacity:.82}
+}
+@media(prefers-reduced-motion:reduce){
+  .fx-cursor{display:none!important}
+  .fx-enabled .fx-tilt,.fx-enabled .fx-tilt.is-tilting,.fx-enabled .project-cover,.fx-enabled .portrait-area .photo img,.fx-enabled .portrait-area .portrait-grid{transform:none!important;transition:none!important;will-change:auto!important}
+  .fx-enabled .fx-tilt::after,.fx-enabled .hero .hcopy:before{display:none!important}
+}
+@media print{.fx-cursor,.fx-scene{display:none!important}.fx-tilt{transform:none!important}}

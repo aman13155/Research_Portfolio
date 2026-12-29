@@ -1,0 +1,6 @@
+/* Native lazy image loading preserves the same quadrant crop and fixed card dimensions. */
+.project-card .project-cover{position:relative;overflow:hidden;background-image:none!important}
+.project-cover>img{position:absolute;width:200%;height:200%;max-width:none;max-height:none;object-fit:fill;inset:auto;left:0;top:0;display:block}
+:is(.cover-1,.cover-3,.cover-5,.cover-7,.cover-9,.cover-11)>img{left:-100%}
+:is(.cover-2,.cover-3,.cover-6,.cover-7,.cover-10,.cover-11)>img{top:-100%}
+#theme-portrait:not([src]){display:none!important}

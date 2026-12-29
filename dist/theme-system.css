@@ -1,0 +1,110 @@
+/* A theme controls the full surface system and the shared optical color palette. */
+@media screen{
+:root[data-spectrum][data-theme]{
+  --bg:var(--preset-bg);--panel:var(--preset-panel);--panel2:var(--preset-panel2);
+  --ink:var(--preset-ink);--muted:var(--preset-muted);--line:var(--preset-line);
+  --accent-ink:var(--preset-accent-ink);
+  --nav:color-mix(in srgb,var(--preset-bg) 92%,transparent);
+  --surface-glass:color-mix(in srgb,var(--panel2) 82%,transparent);
+  --shadow:0 18px 58px color-mix(in srgb,var(--bg) 75%,transparent);
+  --lift:0 25px 65px color-mix(in srgb,var(--bg) 75%,transparent);
+}
+:root[data-spectrum][data-theme]:not(.cinematic-enabled){
+  --accent:var(--preset-accent);--secondary-accent:var(--preset-alt);
+  --accent-border:color-mix(in srgb,var(--accent) 49%,var(--line));
+  --accent-soft:color-mix(in srgb,var(--accent) 15%,var(--panel));
+}
+:root[data-spectrum][data-theme].cinematic-enabled{
+  --accent-soft:color-mix(in srgb,var(--accent) 16%,var(--panel));
+  --accent-border:color-mix(in srgb,var(--accent) 55%,var(--line));
+  --holo-edge:color-mix(in srgb,var(--accent) 39%,transparent);
+  --holo-glow:color-mix(in srgb,var(--accent) 23%,transparent);
+  --holo-surface:color-mix(in srgb,var(--accent) 12%,var(--panel));
+  --surface-edge:color-mix(in srgb,var(--accent) 36%,var(--line));
+  --section-wash:color-mix(in srgb,var(--accent) 8%,var(--panel2));
+}
+:root[data-spectrum][data-theme] .cinema-chapter{
+  --accent-soft:color-mix(in srgb,var(--chapter-color) 16%,var(--panel));
+  --accent-border:color-mix(in srgb,var(--chapter-color) 55%,var(--line));
+  --holo-edge:color-mix(in srgb,var(--chapter-color) 38%,transparent);
+  --holo-glow:color-mix(in srgb,var(--chapter-color) 23%,transparent);
+  --holo-surface:color-mix(in srgb,var(--chapter-color) 12%,var(--panel));
+  --surface-edge:color-mix(in srgb,var(--chapter-color) 36%,var(--line));
+  --section-wash:color-mix(in srgb,var(--chapter-color) 8%,var(--panel2));
+}
+:root[data-spectrum][data-theme="light"] .cinema-chapter{
+  --accent-soft:color-mix(in srgb,var(--chapter-color) 8%,var(--panel));
+  --section-wash:color-mix(in srgb,var(--chapter-color) 8%,var(--panel2));
+  --holo-glow:color-mix(in srgb,var(--chapter-color) 14%,transparent);
+}
+:root[data-spectrum] .gallery-fx-enabled .rc.project-card::after,
+:root[data-spectrum].gallery-fx-enabled .rc.project-card::after{
+  background:radial-gradient(ellipse 240px 280px at var(--mag-hot-x,50%) var(--mag-hot-y,50%),color-mix(in srgb,var(--accent) 23%,transparent),transparent 74%),
+    linear-gradient(var(--mag-sheen-angle,115deg),transparent 30%,#ffffff19 48%,transparent 64%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 53%,transparent),inset 0 0 22px color-mix(in srgb,var(--secondary-accent) 22%,transparent);
+}
+:root[data-spectrum].fx-enabled .fx-tilt:not(.portrait-area):not(.project-card)::after{
+  background:radial-gradient(ellipse 290px 240px at var(--hot-x,50%) var(--hot-y,50%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 77%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 21%,transparent);
+}
+:root[data-spectrum].fx-enabled .hero .hcopy:before{
+  background:radial-gradient(ellipse 300px 300px at var(--hero-x,55%) var(--hero-y,42%),color-mix(in srgb,var(--accent) 11%,transparent),transparent 72%);
+}
+:root[data-spectrum][data-theme="dark"] .hero::before{
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 76%,transparent) 28%,color-mix(in srgb,var(--bg) 30%,transparent) 62%,color-mix(in srgb,var(--preset-accent) 12%,transparent) 100%),
+    linear-gradient(0deg,var(--bg) 0%,transparent 23%,transparent 82%,color-mix(in srgb,var(--bg) 60%,transparent) 100%),
+    url("assets/photo-hero.webp") 70% center/cover no-repeat;
+}
+:root[data-spectrum][data-theme="dark"] .hero .portrait-area{
+  background:
+    linear-gradient(0deg,var(--bg) 2%,color-mix(in srgb,var(--bg) 27%,transparent) 55%,transparent 100%),
+    linear-gradient(135deg,color-mix(in srgb,var(--preset-accent) 9%,transparent),color-mix(in srgb,var(--preset-alt) 13%,transparent)),
+    url("assets/photo-hero.webp") 75% center/cover no-repeat;
+  box-shadow:0 0 80px color-mix(in srgb,var(--accent) 23%,transparent),0 0 35px color-mix(in srgb,var(--secondary-accent) 19%,transparent),0 30px 75px #0008!important;
+}
+:root[data-spectrum] .portrait-area .fx-scene{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 45%,transparent))}
+:root[data-spectrum] .portrait-area::before{border-color:color-mix(in srgb,var(--accent) 28%,transparent)}
+:root[data-spectrum] .mark{background:linear-gradient(135deg,var(--preset-accent),var(--preset-alt));color:var(--accent-ink)}
+:root[data-spectrum][data-theme="light"] .mark{color:white}
+:root[data-spectrum] .demo-note{color:var(--muted)}
+}
+#theme-flash{position:fixed;inset:-30%;z-index:160;opacity:0;pointer-events:none;transform-origin:var(--flash-x,88%) var(--flash-y,70px);background:radial-gradient(ellipse at var(--flash-x,88%) var(--flash-y,70px),color-mix(in srgb,var(--preset-accent) 39%,transparent),color-mix(in srgb,var(--preset-alt) 14%,transparent) 34%,transparent 63%);}
+/* One-tap light/dark mode instead of a six-card theme picker. */
+.theme.theme-trigger.armor-mode-toggle{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:auto!important;min-width:44px;
+  padding:7px 12px!important;height:44px;white-space:nowrap;font-size:13px;font-weight:730;
+  color:var(--ink);background:var(--panel);border:1px solid var(--accent-border);border-radius:11px;
+}
+.theme-mode-symbol{width:21px;height:21px;border:1px solid var(--preset-metal);border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1;color:var(--preset-reactor-ink);box-shadow:inset 0 0 7px color-mix(in srgb,var(--preset-armor) 55%,transparent),0 0 9px color-mix(in srgb,var(--preset-reactor) 28%,transparent)}
+.theme-trigger:hover{box-shadow:0 0 16px color-mix(in srgb,var(--preset-metal) 30%,transparent)}
+.theme-trigger:focus-visible{outline:2px solid var(--preset-reactor-ink);outline-offset:3px}
+:root[data-spectrum^="iron-armor"][data-theme="dark"] .mark{background:linear-gradient(145deg,#8f1420,#d64439 42%,#efbc5d 95%);color:#fff4dd}
+:root[data-spectrum^="iron-armor"][data-theme="light"] .mark{background:linear-gradient(150deg,#a51e2c,#c74838 60%,#c48d2d);color:#fff}
+:root[data-spectrum^="iron-armor"] .availability i{background:var(--preset-reactor-ink);box-shadow:0 0 11px var(--preset-reactor)}
+:root[data-spectrum^="iron-armor"][data-theme="dark"] .cinema-atmosphere{
+  background:radial-gradient(ellipse at 21% 45%,#b71c2929,transparent 56%),radial-gradient(ellipse at 78% 38%,#7b152637,transparent 55%),radial-gradient(ellipse at 66% 85%,#ad70201b,transparent 54%);
+}
+:root[data-spectrum^="iron-armor"][data-theme="dark"] #intro.hero::before{
+  background:radial-gradient(ellipse at 23% 45%,#d5233034,transparent 52%),radial-gradient(ellipse at 68% 60%,#b9771414,transparent 60%)!important;
+}
+:root[data-spectrum^="iron-armor"] #intro .portrait-area{--disc-tone:var(--preset-armor);--disc-rim:var(--preset-metal);--disc-secondary:var(--preset-reactor)}
+:root[data-spectrum^="iron-armor"] #intro .portrait-area.hero-3d-ready .portrait-disc{
+  background:radial-gradient(circle at 40% 29%,var(--preset-armor),color-mix(in srgb,var(--preset-armor) 42%,var(--bg)) 82%);
+  box-shadow:0 0 78px color-mix(in srgb,var(--preset-armor) 42%,transparent);
+}
+:root[data-spectrum^="iron-armor"] #intro .portrait-area .hero-3d-canvas{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--preset-reactor) 25%,transparent))}
+:root[data-spectrum^="iron-armor"][data-theme="dark"] :is(.primary,.nav-resume,.assistant-toggle){
+  background:linear-gradient(125deg,#ffe1a0,#e9b94d 82%);color:#291003;border-color:#f3cd73;
+}
+:root[data-spectrum^="iron-armor"][data-theme="dark"] .secondary{border-color:color-mix(in srgb,var(--preset-metal) 36%,var(--line))}
+@media(max-width:1160px){.armor-mode-toggle .theme-current{display:none}.theme.theme-trigger.armor-mode-toggle{padding-inline:9px!important}}
+@media(max-width:760px){.theme.theme-trigger.armor-mode-toggle{height:35px;min-width:35px;padding:6px!important;gap:4px}.theme-mode-symbol{width:19px;height:19px;font-size:15px}}
+@media(min-width:981px) and (max-width:1160px){
+  .bar .in{width:calc(100% - 38px);gap:12px;min-width:0}
+  .bar .brand{flex-shrink:0}.bar .navactions{flex-shrink:0;gap:7px}
+  .bar nav{gap:clamp(8px,1vw,14px);padding-inline:7px;min-width:0}
+  .bar nav a{white-space:nowrap;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.theme-trigger{transition:none!important}#theme-flash{display:none}}
+@media print{.armor-mode-toggle,#theme-flash{display:none!important}}

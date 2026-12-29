@@ -1,0 +1,196 @@
+/* Cinematic continuity: a luminous color story and a morphing 3D neural field
+   behind the actual portfolio. High-contrast text and natural scrolling remain. */
+:root{--cinema-hue:183;--cinema-secondary:229;--cinema-warp:0}
+:root[data-theme="dark"].cinematic-enabled{
+  --accent:hsl(var(--cinema-hue) 95% 76%);--accent-ink:#031721;
+  --secondary-accent:hsl(var(--cinema-secondary) 95% 77%);
+  --accent-soft:color-mix(in srgb,var(--accent) 18%,#0b192a);
+  --accent-border:color-mix(in srgb,var(--accent) 62%,#15384c);
+  --holo-edge:color-mix(in srgb,var(--accent) 34%,transparent);
+  --holo-glow:color-mix(in srgb,var(--accent) 21%,transparent);
+  --holo-surface:color-mix(in srgb,var(--accent) 12%,#08192b);
+  --surface-edge:color-mix(in srgb,var(--accent) 37%,#15314a);
+  --section-wash:color-mix(in srgb,var(--accent) 7%,#10223a);
+}
+:root[data-theme="light"].cinematic-enabled{
+  --accent:hsl(var(--cinema-hue) 70% 31%);--accent-ink:white;
+  --secondary-accent:hsl(var(--cinema-secondary) 63% 40%);
+  --accent-soft:color-mix(in srgb,var(--accent) 12%,white);
+  --accent-border:color-mix(in srgb,var(--accent) 40%,#b4d8e5);
+  --holo-edge:color-mix(in srgb,var(--accent) 36%,transparent);
+  --holo-glow:color-mix(in srgb,var(--accent) 15%,transparent);
+  --holo-surface:color-mix(in srgb,var(--accent) 13%,#f2f8fc);
+  --surface-edge:color-mix(in srgb,var(--accent) 36%,#c5dce7);
+  --section-wash:color-mix(in srgb,var(--accent) 7%,#e5f1f9);
+}
+.cinema-atmosphere,.cinema-neural-field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.cinema-atmosphere{z-index:-3;isolation:isolate;background:
+ radial-gradient(ellipse at 68% 32%,hsl(var(--cinema-hue) 86% 43%/.17),transparent 54%),
+ radial-gradient(ellipse at 18% 70%,hsl(var(--cinema-secondary) 88% 46%/.125),transparent 61%),
+ radial-gradient(ellipse at 100% 95%,hsl(var(--cinema-hue) 73% 35%/.09),transparent 46%);
+}
+.cinema-atmosphere::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(ellipse at 65% 48%,hsl(var(--cinema-hue) 90% 55%/.21),transparent 68%),
+ radial-gradient(ellipse at 19% 90%,hsl(var(--cinema-secondary) 84% 58%/.16),transparent 56%);
+ opacity:var(--cinema-warp);filter:blur(16px)}
+.cinema-atmosphere::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+ linear-gradient(115deg,transparent 18%,hsl(var(--cinema-secondary) 92% 60%/.035) 40%,transparent 65%),
+ radial-gradient(ellipse at 50% 50%,transparent 55%,#0306117a 105%);}
+.cinema-neural-field{z-index:-2;opacity:1;mask-image:linear-gradient(90deg,transparent 0%,#000 19%,#000 92%,transparent 100%);}
+:root[data-theme="light"] .cinema-atmosphere{background:
+ radial-gradient(ellipse at 67% 31%,hsl(var(--cinema-hue) 64% 62%/.14),transparent 56%),
+ radial-gradient(ellipse at 15% 75%,hsl(var(--cinema-secondary) 65% 65%/.12),transparent 63%)}
+:root[data-theme="light"] .cinema-atmosphere::after{background:linear-gradient(124deg,transparent,hsl(var(--cinema-hue) 75% 65%/.06),transparent)}
+:root[data-theme="light"] .cinema-neural-field{opacity:.62}
+.cinematic-enabled .bar{box-shadow:0 4px 38px color-mix(in srgb,var(--accent) 12%,transparent),0 8px 26px #0003}
+.cinematic-enabled .mark{background:linear-gradient(135deg,var(--accent),var(--secondary-accent));border-color:var(--accent);box-shadow:0 0 26px color-mix(in srgb,var(--accent) 32%,transparent)}
+.cinematic-enabled .scroll-progress{height:3px;background:linear-gradient(90deg,var(--accent),var(--secondary-accent));box-shadow:0 0 15px var(--accent)}
+.cinematic-enabled .hero::before{inset:-10px -16px -25px;background:
+ radial-gradient(ellipse at 75% 40%,hsl(var(--cinema-hue) 94% 48%/.21),transparent 53%),
+ radial-gradient(ellipse at 18% 43%,hsl(var(--cinema-secondary) 85% 48%/.11),transparent 62%),
+ linear-gradient(124deg,transparent 55%,hsl(var(--cinema-hue) 94% 78%/.07) 55.3%,transparent 55.8%);filter:saturate(1.16)}
+:root[data-theme="dark"].cinematic-enabled .hero h1{background:linear-gradient(135deg,#fff 10%,#e2f7ff 50%,hsl(var(--cinema-hue) 89% 76%) 100%);-webkit-background-clip:text;background-clip:text}
+.cinematic-enabled .hero .portrait-area{
+ border-color:hsl(var(--cinema-hue) 90% 65%/.55)!important;
+ box-shadow:0 0 100px hsl(var(--cinema-hue) 89% 52%/.21),0 0 45px hsl(var(--cinema-secondary) 85% 60%/.17),0 30px 75px #0008!important;
+ background:radial-gradient(ellipse at 55% 38%,hsl(var(--cinema-hue) 60% 29%),hsl(var(--cinema-secondary) 54% 15%) 52%,#061326 85%);
+}
+.cinematic-enabled .portrait-area .fx-scene{filter:saturate(1.35) drop-shadow(0 0 7px #74eff18c)}
+.cinematic-enabled .hero-research{box-shadow:0 0 31px hsl(var(--cinema-hue) 89% 59%/.25),0 10px 30px #00122299}
+.cinematic-enabled .hero-actions .primary{box-shadow:0 0 28px color-mix(in srgb,var(--accent) 30%,transparent),0 4px 22px #0003}
+/* The active chapter remaps the palette; individual chapters have their own
+   distinct, high-contrast tone even when multiple sections share the viewport. */
+.cinema-chapter{
+ --chapter-hue:183;--chapter-secondary:229;
+ --chapter-color:hsl(var(--chapter-hue) 92% 76%);
+ --chapter-color-2:hsl(var(--chapter-secondary) 91% 77%);
+ --accent:var(--chapter-color);
+ --secondary-accent:var(--chapter-color-2);
+ --accent-soft:color-mix(in srgb,var(--chapter-color) 18%,#0c182a);
+ --accent-border:color-mix(in srgb,var(--chapter-color) 56%,#1b3b4d);
+ --holo-edge:color-mix(in srgb,var(--chapter-color) 35%,transparent);
+ --holo-glow:color-mix(in srgb,var(--chapter-color) 25%,transparent);
+ --holo-surface:color-mix(in srgb,var(--chapter-color) 11%,#09172a);
+ --surface-edge:color-mix(in srgb,var(--chapter-color) 39%,#18344c);
+ --section-wash:color-mix(in srgb,var(--chapter-color) 7%,#10233a);
+}
+:root[data-theme="light"] .cinema-chapter{
+ --chapter-color:hsl(var(--chapter-hue) 72% 31%);
+ --chapter-color-2:hsl(var(--chapter-secondary) 64% 38%);
+ --accent-soft:color-mix(in srgb,var(--chapter-color) 12%,white);
+ --accent-border:color-mix(in srgb,var(--chapter-color) 45%,#bbd7e6);
+ --holo-edge:color-mix(in srgb,var(--chapter-color) 35%,transparent);
+ --holo-glow:color-mix(in srgb,var(--chapter-color) 16%,transparent);
+ --holo-surface:color-mix(in srgb,var(--chapter-color) 12%,#f1f8fc);
+ --surface-edge:color-mix(in srgb,var(--chapter-color) 39%,#c5dce7);
+ --section-wash:color-mix(in srgb,var(--chapter-color) 7%,#e9f4f9);
+}
+.cinema-chapter .chapter-heading,.cinema-chapter .chapter-gallery,.cinema-chapter .chapter-about,.cinema-chapter .foot-intro{
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--chapter-color) 32%,var(--line));
+  background:
+   radial-gradient(ellipse at 81% 53%,color-mix(in srgb,var(--chapter-color) 15%,transparent),transparent 64%),
+   radial-gradient(ellipse at 18% 100%,color-mix(in srgb,var(--chapter-color-2) 12%,transparent),transparent 67%),
+   linear-gradient(115deg,var(--surface-glass) 5%,var(--section-wash) 92%);
+  box-shadow:0 0 44px color-mix(in srgb,var(--chapter-color) 10%,transparent),inset 0 1px 0 color-mix(in srgb,var(--chapter-color) 27%,transparent),0 16px 44px #0002;
+}
+.cinema-header:not(.anime-entering){
+ transform:perspective(1450px) translate3d(0,var(--cinema-lift,0px),0) rotateX(var(--cinema-tilt,0deg)) rotateY(var(--cinema-yaw,0deg)) scale(var(--cinema-scale,1));
+ transform-origin:50% 65%;
+ opacity:var(--cinema-opacity,1);
+}
+.cinema-header:focus-within{transform:none!important;opacity:1!important}
+.cinema-header::after{
+ content:"";position:absolute;inset:-20% -25%;pointer-events:none;z-index:3;
+ background:linear-gradient(106deg,transparent 34%,color-mix(in srgb,var(--chapter-color) 25%,transparent) 45%,color-mix(in srgb,var(--chapter-color-2) 23%,transparent) 50%,transparent 63%);
+ transform:translateX(var(--cinema-sweep,100%));opacity:var(--cinema-sweep-alpha,0);
+ mix-blend-mode:screen;
+}
+:root[data-theme="light"] .cinema-header::after{mix-blend-mode:multiply;opacity:calc(var(--cinema-sweep-alpha,0)*.4)}
+.cinema-chapter .chapter-visual{
+ border-color:color-mix(in srgb,var(--chapter-color) 41%,transparent);
+ background:
+  radial-gradient(ellipse at center,color-mix(in srgb,var(--chapter-color) 22%,transparent),transparent 73%),
+  radial-gradient(ellipse at 78% 85%,color-mix(in srgb,var(--chapter-color-2) 20%,transparent),transparent 67%),
+  repeating-linear-gradient(0deg,transparent 0 32px,color-mix(in srgb,var(--holo-edge) 43%,transparent) 33px 34px),
+  repeating-linear-gradient(90deg,transparent 0 32px,color-mix(in srgb,var(--holo-edge) 38%,transparent) 33px 34px),
+  color-mix(in srgb,var(--holo-surface) 82%,transparent);
+ box-shadow:0 0 35px color-mix(in srgb,var(--chapter-color) 21%,transparent),inset 0 0 36px var(--holo-glow);
+}
+.cinema-chapter .chapter-canvas{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--chapter-color) 53%,transparent)) drop-shadow(0 0 12px color-mix(in srgb,var(--chapter-color-2) 20%,transparent))}
+.cinema-chapter .chapter-visual::before,.cinema-chapter .chapter-visual::after{filter:drop-shadow(0 0 6px var(--chapter-color))}
+.cinema-chapter .chapter-heading .sec,.cinema-chapter .chapter-gallery .sec{text-shadow:0 0 28px color-mix(in srgb,var(--chapter-color) 13%,transparent)}
+:root[data-theme="dark"] .cinema-chapter .chapter-heading .sec span,:root[data-theme="dark"] .cinema-chapter .chapter-gallery .sec span{
+ background:linear-gradient(115deg,var(--chapter-color),var(--chapter-color-2));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cinema-chapter.chapter-section::after{height:2px;background:linear-gradient(90deg,var(--chapter-color),var(--chapter-color-2) 55%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--chapter-color) 55%,transparent);opacity:.85}
+.cinema-chapter .rc.project-card.is-magnetic{
+ box-shadow:0 26px 70px #0009,0 0 44px color-mix(in srgb,var(--chapter-color) 29%,transparent),0 0 10px color-mix(in srgb,var(--chapter-color-2) 34%,transparent)!important;
+}
+.cinema-chapter .skills>div::before,.cinema-chapter .impact .stats>div::before{background:linear-gradient(90deg,var(--chapter-color),var(--chapter-color-2),transparent)}
+.cinema-chapter .primary{background:linear-gradient(120deg,var(--chapter-color),color-mix(in srgb,var(--chapter-color) 72%,var(--chapter-color-2)));box-shadow:0 0 22px color-mix(in srgb,var(--chapter-color) 18%,transparent)}
+.cinema-chapter .card.main,.cinema-chapter .cs details[open],.cinema-chapter .tl>div,.cinema-chapter .skills>div,.cinema-chapter .certs li,.cinema-chapter .jt li{
+ background:linear-gradient(145deg,color-mix(in srgb,var(--chapter-color) 7%,var(--panel2)),var(--panel) 72%);
+}
+.cinema-chapter .card.main{box-shadow:0 0 38px color-mix(in srgb,var(--chapter-color) 10%,transparent),0 12px 40px #0003}
+.cinema-chapter .chapter-depth-card.is-tilting{box-shadow:0 20px 50px #0006,0 0 33px color-mix(in srgb,var(--chapter-color) 28%,transparent)!important}
+.cinematic-enabled footer#contact{background:radial-gradient(ellipse at 15% 30%,var(--holo-glow),transparent 66%),color-mix(in srgb,var(--surface-glass) 85%,transparent)}
+@media(max-width:760px){
+ .cinema-neural-field{opacity:.64}
+ .cinema-header:not(.anime-entering){transform:perspective(1200px) translate3d(0,var(--cinema-lift,0px),0) rotateX(var(--cinema-tilt,0deg)) scale(var(--cinema-scale,1))}
+ .cinema-chapter .chapter-visual{box-shadow:0 0 19px color-mix(in srgb,var(--chapter-color) 17%,transparent)}
+}
+@media(prefers-reduced-motion:reduce),print{
+ .cinema-header{transform:none!important;opacity:1!important}.cinema-header::after,.cinema-atmosphere::before{display:none}
+ .cinema-neural-field{opacity:.35}
+}
+@media print{.cinema-neural-field,.cinema-atmosphere{display:none!important}}
+
+/* One banner-level 3D transform keeps grid text and its link aligned, even
+   when navigating backward. The internal title must not be translated twice. */
+.cinema-header .chapter-title{transform:none!important;opacity:1!important}
+.cinema-header.chapter-gallery{grid-template-columns:minmax(0,1fr) minmax(0,.53fr);grid-template-rows:auto auto;align-items:center;gap:10px 22px}
+.cinema-header.chapter-gallery .chapter-title{min-width:0;align-self:end;padding:10px 0 0}
+.cinema-header.chapter-gallery>.secondary{align-self:start;justify-self:start;margin:4px 0 8px;position:relative}
+.cinema-header.chapter-gallery .chapter-visual{width:100%;height:100%;min-height:190px;max-height:260px}
+@media(max-width:760px){.cinema-header.chapter-gallery{grid-template-columns:minmax(0,1fr) minmax(84px,.38fr);gap:9px 12px}.cinema-header.chapter-gallery .chapter-visual{min-height:100px;max-height:155px}.cinema-header.chapter-gallery>.secondary{grid-column:1/-1;grid-row:2}.cinema-header.chapter-gallery .chapter-visual{grid-row:1}}
+
+/* Depth-of-field lighting: separate foreground and background layers respond
+   to scroll without moving the reading surface or introducing layout shifts. */
+:root{--lens-focus:0;--lens-warp:0;--lens-pan:0px}
+:root[data-theme="dark"] .cinema-atmosphere{
+ background:
+ radial-gradient(ellipse at calc(68% + var(--lens-pan)) 32%,hsl(var(--cinema-hue) 90% 44%/.22),transparent 55%),
+ radial-gradient(ellipse at calc(18% - var(--lens-pan)) 70%,hsl(var(--cinema-secondary) 92% 48%/.155),transparent 60%),
+ radial-gradient(ellipse at 82% 93%,hsl(var(--cinema-hue) 82% 35%/.12),transparent 48%);
+}
+:root[data-theme="dark"] .cinema-atmosphere::before{
+ opacity:calc(.16 + var(--lens-focus)*.24 + var(--lens-warp)*.44);
+ filter:blur(22px);
+}
+.cinema-neural-field{mask-image:linear-gradient(90deg,transparent 0%,#000 12%,#000 92%,transparent 100%)}
+.cinema-chapter .cinema-header{
+ background:
+ radial-gradient(ellipse at calc(81% + var(--lens-panel-x,0px)) calc(52% + var(--lens-panel-y,0px)),color-mix(in srgb,var(--chapter-color) 18%,transparent),transparent 65%),
+ radial-gradient(ellipse at 19% 100%,color-mix(in srgb,var(--chapter-color-2) 12%,transparent),transparent 69%),
+ linear-gradient(115deg,var(--surface-glass) 5%,var(--section-wash) 92%);
+}
+.cinema-chapter .chapter-visual{
+ background-position:var(--lens-panel-x,0px) var(--lens-panel-y,0px),calc(var(--lens-panel-x,0px)*-.5) calc(var(--lens-panel-y,0px)*-.5),0 var(--lens-panel-y,0px),var(--lens-panel-x,0px) 0,0 0;
+ box-shadow:0 0 45px color-mix(in srgb,var(--chapter-color) 20%,transparent),inset 0 0 46px var(--holo-glow),inset 0 0 2px color-mix(in srgb,var(--chapter-color) 55%,transparent);
+}
+.cinema-chapter .chapter-canvas{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--chapter-color) 46%,transparent)) drop-shadow(0 0 9px color-mix(in srgb,var(--chapter-color-2) 24%,transparent))}
+:root[data-theme="dark"] .cinema-chapter .chapter-visual{
+ border-color:color-mix(in srgb,var(--chapter-color) 43%,transparent);
+}
+:root[data-theme="dark"] .cinematic-enabled .hero .portrait-area,
+:root[data-theme="dark"].cinematic-enabled .hero .portrait-area{
+ box-shadow:0 0 105px hsl(var(--cinema-hue) 89% 52%/.25),0 0 48px hsl(var(--cinema-secondary) 85% 60%/.22),0 30px 75px #0008!important;
+}
+.gallery-fx-enabled .project-card .project-cover,.gallery-fx-enabled .project-card:hover .project-cover{
+ transform:translate3d(var(--cover-x,0px),calc(var(--cover-y,0px) + var(--gsap-cover-parallax,0px) + var(--lens-cover-y,0px)),0) scale(calc(var(--cover-scale,1) + .065));
+}
+#education .ecard .ef{overflow:hidden;border-radius:10px}
+#education .ecard .ef img{transform:translate3d(0,var(--lens-cover-y,0px),0) scale(1.055);transform-origin:center}
+@media(max-width:760px){.cinema-chapter .chapter-visual{box-shadow:0 0 23px color-mix(in srgb,var(--chapter-color) 18%,transparent),inset 0 0 25px var(--holo-glow)}}
+@media(prefers-reduced-motion:reduce),print{.cinema-chapter .chapter-visual{background-position:0 0!important}.gallery-fx-enabled .project-card .project-cover,#education .ecard .ef img{transform:none!important}}

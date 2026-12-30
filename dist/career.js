@@ -25,7 +25,7 @@ const data=[
  ['Education','degrees college graduation qualifications background university','Aman completed a BCA at Kuvempu University and an MCA at the University of Mysore.','#education'],
  ['Skills','stack tools languages frameworks','Aman works with Python, PyTorch, TensorFlow, FastAPI, React and retrieval-augmented generation.','#skills'],
  ['Research','papers publications results preprints metrics','Three preprints cover medical imaging, gene expression prediction and wireless sensor networks.','#publications'],
- ['Resume','cv download','Download Aman’s resume as a PDF.','Aman_Tarikere_Resume.pdf'],
+ ['Resume','cv download','View, print or download Aman’s ATS-friendly résumé.','resume.html'],
  ['Certifications','certificates credentials training','The portfolio lists 43 credentials, including IBM, Cisco, Oracle and Google.','#certs'],
  ...all('.project-card').map(e=>[e.querySelector('h3').innerText,e.querySelector('.repo-tech')?.innerText||'',e.querySelector('.project-description').innerText,e.querySelector('h3 a').href])]
 const words=s=>[...new Set(s.toLowerCase().match(/[a-z0-9]+/g)||[])].filter(w=>w.length>1&&!('what which projects project show me about you your are does do the use using my can for is how with and who').split(' ').includes(w))

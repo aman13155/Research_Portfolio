@@ -13,10 +13,10 @@
 #ask button,.flowx button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .prompts{justify-content:flex-start;margin-top:14px;gap:8px}
 .prompts button{font-size:.875rem;font-weight:400}
-#answer:not(:empty),#ghdata:not(:empty){border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
-#answer a,#ghdata a,.casepage a,.notes a{font-weight:700;overflow-wrap:anywhere}
-#ghdata a{display:block;padding:6px 0}
-#ghdata{margin-bottom:18px}
+#answer:not(:empty){border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+#answer a,.casepage a,.notes a{font-weight:700;overflow-wrap:anywhere}
+
+
 .barline{display:grid;grid-template-columns:minmax(7.6rem,auto) 1fr auto;align-items:center;gap:12px;margin:12px 0;font-size:.92rem;font-variant-numeric:tabular-nums}
 .barline>div{background:var(--panel2);border-radius:8px}
 .barline>div>div{height:14px;border-radius:8px;background:var(--accent)}

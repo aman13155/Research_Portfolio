@@ -10,24 +10,6 @@ function plot(){
  box.append(el('p',(i===2?'Lower':'Higher')+' is better. The attention MLP scored '+Math.abs(values[0]-values[1]).toFixed(4)+(i===2?' lower':' higher')+' in this evaluation.'))
 }
 $('#metric').onchange=plot;plot()
-async function github(){
- const button=$('#refresh');if(button.disabled)return;button.disabled=true;$('#ghinfo').textContent='Checking public repositories…'
- try{
- const root='https://api.github.com/users/aman13155'
- const repos=await request(root+'/repos?per_page=100&sort=pushed')
- if(!Array.isArray(repos)||!repos.length)throw Error()
- const langs={},box=$('#ghdata');let stars=0
- for(const r of repos){stars+=r.stargazers_count;if(r.language)langs[r.language]=(langs[r.language]||0)+1}
- box.replaceChildren(el('h4','Primary languages'),el('p',Object.entries(langs).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,n])=>k+' · '+n).join('   /   ')),el('h4','Recently updated'))
- repos.slice(0,4).forEach(r=>box.append(link(r.name+' · '+new Date(r.pushed_at).toLocaleDateString('en-IN'),'https://github.com/aman13155/'+encodeURIComponent(r.name))))
- $('#ghinfo').textContent=repos.length+' public repositories'+(repos.length===100?' shown':'')+' · '+stars+' stars · Updated '+new Date().toLocaleTimeString()
- if(repos.length<100)$('.stats [data-count="30"]').textContent=repos.length
- try{const events=await request(root+'/events/public?per_page=100');box.append(el('p',events.filter(e=>e.type==='PushEvent').length+' pushes in the latest '+events.length+' public events.'))}catch{}
- }catch{$('#ghinfo').textContent='Live GitHub data unavailable. The saved list below contains 30 repositories from 25 Dec 2026.';$('#ghdata').replaceChildren()}
- finally{button.disabled=false}
-}
-$('#refresh').onclick=github
-if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();github()}});observer.observe($('#github'))}
 $('#citations').onclick=async()=>{
  const b=$('#citations');b.disabled=true;$('#citeinfo').textContent='Looking up each DOI…'
  const results=await Promise.all(all('.pubs .doi').map(async a=>{
